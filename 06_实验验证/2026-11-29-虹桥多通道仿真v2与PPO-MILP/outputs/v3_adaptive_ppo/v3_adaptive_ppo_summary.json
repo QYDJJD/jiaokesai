@@ -1,0 +1,64 @@
+{
+  "best_seed": 202,
+  "test_scenarios": 60,
+  "elapsed_seconds": 213.4,
+  "summary": {
+    "pure_mpc": {
+      "wait_mean": 23.24,
+      "wait_std": 10.41,
+      "remaining_mean": 231.5,
+      "overflow_mean": 274.2,
+      "congested_mean": 3.55,
+      "cost_mean": 67246.0
+    },
+    "static_11_mpc": {
+      "wait_mean": 21.57,
+      "wait_std": 9.26,
+      "remaining_mean": 134.6,
+      "overflow_mean": 186.9,
+      "congested_mean": 2.67,
+      "cost_mean": 61551.0
+    },
+    "static_8_mpc": {
+      "wait_mean": 22.2,
+      "wait_std": 9.41,
+      "remaining_mean": 138.6,
+      "overflow_mean": 173.1,
+      "congested_mean": 0.0,
+      "cost_mean": 57291.0
+    },
+    "adaptive_ppo_milp": {
+      "wait_mean": 22.79,
+      "wait_std": 9.86,
+      "remaining_mean": 156.6,
+      "overflow_mean": 191.1,
+      "congested_mean": 0.0,
+      "cost_mean": 62416.0
+    },
+    "sumo_adaptive_milp": {
+      "wait_mean": 20.97,
+      "wait_std": 8.99,
+      "remaining_mean": 103.9,
+      "overflow_mean": 163.2,
+      "congested_mean": 0.0,
+      "cost_mean": 57698.0
+    }
+  },
+  "wilcoxon_vs_adaptive_ppo": {
+    "pure_mpc": {
+      "wait_p": 0.2992765621651011,
+      "overflow_p": 0.009725523541639646,
+      "remaining_p": 0.004649433819808542
+    },
+    "static_11_mpc": {
+      "wait_p": 3.915424684854373e-10,
+      "overflow_p": 0.15563546075803855,
+      "remaining_p": 0.10974463874701328
+    },
+    "static_8_mpc": {
+      "wait_p": 1.8935112098172874e-05,
+      "overflow_p": 0.20262160771231197,
+      "remaining_p": 0.2626182904425206
+    }
+  }
+}

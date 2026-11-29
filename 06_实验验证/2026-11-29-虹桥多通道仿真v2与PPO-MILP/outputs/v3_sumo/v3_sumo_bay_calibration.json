@@ -1,0 +1,185 @@
+{
+  "sumo_version": "1.28.0",
+  "network": "Hongqiao West Hub 2-Bay Boarding Apron + Signalized Exit Ramp",
+  "intensities": [
+    4,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20
+  ],
+  "results": {
+    "normal": [
+      {
+        "buses_per_15min": 4,
+        "weather": "normal",
+        "completed_buses": 10,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 304.2,
+        "mean_waiting_sec": 16.8,
+        "mean_timeloss_sec": 31.2,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.52
+      },
+      {
+        "buses_per_15min": 8,
+        "weather": "normal",
+        "completed_buses": 20,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 298.3,
+        "mean_waiting_sec": 11.4,
+        "mean_timeloss_sec": 25.3,
+        "mean_depart_delay_sec": 0.2,
+        "total_bay_delay_min": 0.43
+      },
+      {
+        "buses_per_15min": 10,
+        "weather": "normal",
+        "completed_buses": 25,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 283.0,
+        "mean_waiting_sec": 0.0,
+        "mean_timeloss_sec": 10.0,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.17
+      },
+      {
+        "buses_per_15min": 12,
+        "weather": "normal",
+        "completed_buses": 30,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 301.1,
+        "mean_waiting_sec": 11.0,
+        "mean_timeloss_sec": 27.0,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.45
+      },
+      {
+        "buses_per_15min": 14,
+        "weather": "normal",
+        "completed_buses": 35,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 312.1,
+        "mean_waiting_sec": 20.7,
+        "mean_timeloss_sec": 38.8,
+        "mean_depart_delay_sec": 0.4,
+        "total_bay_delay_min": 0.65
+      },
+      {
+        "buses_per_15min": 16,
+        "weather": "normal",
+        "completed_buses": 40,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 324.1,
+        "mean_waiting_sec": 32.5,
+        "mean_timeloss_sec": 50.8,
+        "mean_depart_delay_sec": 0.4,
+        "total_bay_delay_min": 0.85
+      },
+      {
+        "buses_per_15min": 20,
+        "weather": "normal",
+        "completed_buses": 50,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 338.5,
+        "mean_waiting_sec": 45.3,
+        "mean_timeloss_sec": 64.2,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 1.07
+      }
+    ],
+    "rain_snow": [
+      {
+        "buses_per_15min": 4,
+        "weather": "rain_snow",
+        "completed_buses": 10,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 383.3,
+        "mean_waiting_sec": 5.7,
+        "mean_timeloss_sec": 19.6,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.33
+      },
+      {
+        "buses_per_15min": 8,
+        "weather": "rain_snow",
+        "completed_buses": 20,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 388.8,
+        "mean_waiting_sec": 11.5,
+        "mean_timeloss_sec": 24.9,
+        "mean_depart_delay_sec": 0.2,
+        "total_bay_delay_min": 0.42
+      },
+      {
+        "buses_per_15min": 10,
+        "weather": "rain_snow",
+        "completed_buses": 25,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 398.2,
+        "mean_waiting_sec": 13.4,
+        "mean_timeloss_sec": 34.5,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.57
+      },
+      {
+        "buses_per_15min": 12,
+        "weather": "rain_snow",
+        "completed_buses": 30,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 418.4,
+        "mean_waiting_sec": 33.6,
+        "mean_timeloss_sec": 54.7,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 0.91
+      },
+      {
+        "buses_per_15min": 14,
+        "weather": "rain_snow",
+        "completed_buses": 35,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 443.9,
+        "mean_waiting_sec": 54.6,
+        "mean_timeloss_sec": 79.7,
+        "mean_depart_delay_sec": 0.4,
+        "total_bay_delay_min": 1.33
+      },
+      {
+        "buses_per_15min": 16,
+        "weather": "rain_snow",
+        "completed_buses": 40,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 447.0,
+        "mean_waiting_sec": 59.5,
+        "mean_timeloss_sec": 83.0,
+        "mean_depart_delay_sec": 0.4,
+        "total_bay_delay_min": 1.39
+      },
+      {
+        "buses_per_15min": 20,
+        "weather": "rain_snow",
+        "completed_buses": 50,
+        "completed_ratio": 1.0,
+        "mean_duration_sec": 762.9,
+        "mean_waiting_sec": 342.1,
+        "mean_timeloss_sec": 400.0,
+        "mean_depart_delay_sec": 0.0,
+        "total_bay_delay_min": 6.67
+      }
+    ]
+  },
+  "fitted_continuous_curve": {
+    "normal": {
+      "knee_buses_per_15min": 12.0,
+      "baseline_delay_min": 0.52,
+      "excess_delay_min_per_bus": 0.071
+    },
+    "rain_snow": {
+      "knee_buses_per_15min": 9.0,
+      "baseline_delay_min": 0.33,
+      "excess_delay_min_per_bus": 0.41
+    }
+  }
+}

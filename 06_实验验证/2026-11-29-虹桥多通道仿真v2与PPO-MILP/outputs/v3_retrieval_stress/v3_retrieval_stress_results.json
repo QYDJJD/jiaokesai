@@ -1,0 +1,23 @@
+{
+  "full_6_fields": {
+    "bm25_ndcg5": 0.8232,
+    "dense_ndcg5": 0.843,
+    "three_way_ndcg5": 0.8693,
+    "three_way_recall5": 0.8139,
+    "three_way_ind_recall3": 1.0
+  },
+  "partial_3_fields": {
+    "bm25_ndcg5": 0.8232,
+    "dense_ndcg5": 0.843,
+    "three_way_ndcg5": 0.8655,
+    "three_way_recall5": 0.8139,
+    "three_way_ind_recall3": 1.0
+  },
+  "early_1_field": {
+    "bm25_ndcg5": 0.8232,
+    "dense_ndcg5": 0.843,
+    "three_way_ndcg5": 0.8309,
+    "three_way_recall5": 0.7491,
+    "three_way_ind_recall3": 1.0
+  }
+}
