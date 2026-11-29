@@ -1,0 +1,3125 @@
+{
+  "scenario": {
+    "id": "REPLAY_20",
+    "profile": "mixed_compound_disruption",
+    "bus_fleet": 28,
+    "bus_bay_nominal": 11,
+    "bus_bay_hard_cap": 17,
+    "bus_cycles": [
+      5,
+      3,
+      6
+    ],
+    "bus_capacity": 40.0,
+    "corridor_safety": [
+      2132,
+      1558,
+      695
+    ],
+    "hub_safety": 3859,
+    "shock_period": 10,
+    "shock_corridor": 0,
+    "shock_surge": 926,
+    "metro_shock": true
+  },
+  "ppo_telemetry": [
+    {
+      "period": 0,
+      "reserve_ratio": 0.333,
+      "weights": [
+        1.06,
+        1.51,
+        1.7
+      ],
+      "bay_guard_active": false,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 1,
+      "reserve_ratio": 0.33,
+      "weights": [
+        1.59,
+        1.64,
+        1.42
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 2,
+      "reserve_ratio": 0.217,
+      "weights": [
+        1.14,
+        1.59,
+        1.5
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 3,
+      "reserve_ratio": 0.094,
+      "weights": [
+        0.84,
+        1.32,
+        1.56
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 4,
+      "reserve_ratio": 0.014,
+      "weights": [
+        0.64,
+        1.19,
+        1.6
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 5,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.57,
+        1.14,
+        1.68
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 6,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        1.0,
+        1.85
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 7,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        1.02,
+        1.65
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 1.0
+    },
+    {
+      "period": 8,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.87,
+        1.75
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 1.0
+    },
+    {
+      "period": 9,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.95,
+        1.76
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 1.0
+    },
+    {
+      "period": 10,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        1.13,
+        1.72
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 1.0
+    },
+    {
+      "period": 11,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.99,
+        1.88
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 1.0
+    },
+    {
+      "period": 12,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.89,
+        2.13
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 13,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.81,
+        2.14
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 14,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        0.99,
+        2.02
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    },
+    {
+      "period": 15,
+      "reserve_ratio": 0.0,
+      "weights": [
+        0.55,
+        1.37,
+        1.81
+      ],
+      "bay_guard_active": true,
+      "risk_signal": 0.35
+    }
+  ],
+  "runs": {
+    "ppo": {
+      "policy": "情景补全+PPO引导滚动MILP",
+      "mean_wait": 37.74,
+      "remaining": 1217.3,
+      "overflow_ph": 407.3,
+      "congested": 0,
+      "cost": 104695,
+      "records": [
+        {
+          "t": 0,
+          "arr": [
+            193,
+            161,
+            205
+          ],
+          "q_after": [
+            1076,
+            1085,
+            1588
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 28,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            893
+          ]
+        },
+        {
+          "t": 1,
+          "arr": [
+            316,
+            264,
+            345
+          ],
+          "q_after": [
+            586,
+            864,
+            1093
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            11
+          ],
+          "bus_pax": [
+            0,
+            0,
+            440
+          ],
+          "taxis": [
+            0,
+            0,
+            75
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            225
+          ],
+          "bus_avail_after": 17,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            398
+          ]
+        },
+        {
+          "t": 2,
+          "arr": [
+            323,
+            272,
+            363
+          ],
+          "q_after": [
+            103,
+            571,
+            675
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            2,
+            9
+          ],
+          "bus_pax": [
+            0,
+            80,
+            360
+          ],
+          "taxis": [
+            0,
+            0,
+            82
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            246
+          ],
+          "bus_avail_after": 6,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3,
+          "arr": [
+            227,
+            192,
+            262
+          ],
+          "q_after": [
+            0,
+            278,
+            346
+          ],
+          "metro": [
+            330,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            5
+          ],
+          "bus_pax": [
+            0,
+            0,
+            200
+          ],
+          "taxis": [
+            0,
+            0,
+            72
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            216
+          ],
+          "bus_avail_after": 1,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 4,
+          "arr": [
+            143,
+            121,
+            170
+          ],
+          "q_after": [
+            0,
+            0,
+            101
+          ],
+          "metro": [
+            143,
+            399,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 1,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 5,
+          "arr": [
+            156,
+            133,
+            190
+          ],
+          "q_after": [
+            156,
+            93,
+            19
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            1,
+            2
+          ],
+          "bus_pax": [
+            0,
+            40,
+            80
+          ],
+          "taxis": [
+            0,
+            0,
+            64
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            192
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "arr": [
+            242,
+            208,
+            303
+          ],
+          "q_after": [
+            398,
+            301,
+            127
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            65
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            195
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 7,
+          "arr": [
+            286,
+            247,
+            370
+          ],
+          "q_after": [
+            684,
+            108,
+            296
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            11,
+            0
+          ],
+          "bus_pax": [
+            0,
+            440,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            67
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            201
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 8,
+          "arr": [
+            327,
+            284,
+            434
+          ],
+          "q_after": [
+            1011,
+            392,
+            123
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            10
+          ],
+          "bus_pax": [
+            0,
+            0,
+            400
+          ],
+          "taxis": [
+            0,
+            0,
+            69
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            207
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 9,
+          "arr": [
+            330,
+            288,
+            450
+          ],
+          "q_after": [
+            1301,
+            640,
+            288
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            1,
+            1,
+            3
+          ],
+          "bus_pax": [
+            40,
+            40,
+            120
+          ],
+          "taxis": [
+            0,
+            0,
+            55
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            165
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 10,
+          "arr": [
+            1147,
+            194,
+            310
+          ],
+          "q_after": [
+            1932,
+            834,
+            497
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            9,
+            0,
+            2
+          ],
+          "bus_pax": [
+            360,
+            0,
+            80
+          ],
+          "taxis": [
+            52,
+            0,
+            7
+          ],
+          "taxi_pax": [
+            156,
+            0,
+            21
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 11,
+          "arr": [
+            624,
+            102,
+            166
+          ],
+          "q_after": [
+            2314,
+            936,
+            663
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            2,
+            0,
+            0
+          ],
+          "bus_pax": [
+            80,
+            0,
+            0
+          ],
+          "taxis": [
+            54,
+            0,
+            0
+          ],
+          "taxi_pax": [
+            162,
+            0,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            182,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 12,
+          "arr": [
+            50,
+            45,
+            75
+          ],
+          "q_after": [
+            2208,
+            981,
+            695
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            1
+          ],
+          "bus_pax": [
+            0,
+            0,
+            40
+          ],
+          "taxis": [
+            52,
+            0,
+            1
+          ],
+          "taxi_pax": [
+            156,
+            0,
+            3
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            76,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 13,
+          "arr": [
+            28,
+            25,
+            42
+          ],
+          "q_after": [
+            1873,
+            836,
+            596
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            47
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            141
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 14,
+          "arr": [
+            20,
+            18,
+            31
+          ],
+          "q_after": [
+            1530,
+            684,
+            37
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            11
+          ],
+          "bus_pax": [
+            0,
+            0,
+            440
+          ],
+          "taxis": [
+            0,
+            0,
+            50
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            150
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 15,
+          "arr": [
+            18,
+            16,
+            28
+          ],
+          "q_after": [
+            1185,
+            31,
+            1
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            10,
+            1
+          ],
+          "bus_pax": [
+            0,
+            400,
+            40
+          ],
+          "taxis": [
+            0,
+            33,
+            8
+          ],
+          "taxi_pax": [
+            0,
+            99,
+            24
+          ],
+          "bus_avail_after": 1,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "mpc": {
+      "policy": "情景补全+滚动MILP",
+      "mean_wait": 39.9,
+      "remaining": 1661.3,
+      "overflow_ph": 799.8,
+      "congested": 3,
+      "cost": 101025,
+      "records": [
+        {
+          "t": 0,
+          "arr": [
+            193,
+            161,
+            205
+          ],
+          "q_after": [
+            1076,
+            1085,
+            1588
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 28,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            893
+          ]
+        },
+        {
+          "t": 1,
+          "arr": [
+            316,
+            264,
+            345
+          ],
+          "q_after": [
+            586,
+            864,
+            921
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            17
+          ],
+          "bus_pax": [
+            0,
+            0,
+            612
+          ],
+          "taxis": [
+            0,
+            0,
+            75
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            225
+          ],
+          "bus_avail_after": 11,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            226
+          ]
+        },
+        {
+          "t": 2,
+          "arr": [
+            323,
+            272,
+            363
+          ],
+          "q_after": [
+            103,
+            571,
+            503
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            2,
+            9
+          ],
+          "bus_pax": [
+            0,
+            80,
+            360
+          ],
+          "taxis": [
+            0,
+            0,
+            82
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            246
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3,
+          "arr": [
+            227,
+            192,
+            262
+          ],
+          "q_after": [
+            0,
+            278,
+            374
+          ],
+          "metro": [
+            330,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            72
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            216
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 4,
+          "arr": [
+            143,
+            121,
+            170
+          ],
+          "q_after": [
+            0,
+            0,
+            129
+          ],
+          "metro": [
+            143,
+            399,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 5,
+          "arr": [
+            156,
+            133,
+            190
+          ],
+          "q_after": [
+            156,
+            53,
+            127
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            2,
+            0
+          ],
+          "bus_pax": [
+            0,
+            80,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            64
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            192
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "arr": [
+            242,
+            208,
+            303
+          ],
+          "q_after": [
+            398,
+            261,
+            235
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            65
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            195
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 7,
+          "arr": [
+            286,
+            247,
+            370
+          ],
+          "q_after": [
+            666,
+            508,
+            422
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            6,
+            0,
+            61
+          ],
+          "taxi_pax": [
+            18,
+            0,
+            183
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 8,
+          "arr": [
+            327,
+            284,
+            434
+          ],
+          "q_after": [
+            993,
+            180,
+            649
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            17,
+            0
+          ],
+          "bus_pax": [
+            0,
+            612,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            69
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            207
+          ],
+          "bus_avail_after": 11,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 9,
+          "arr": [
+            330,
+            288,
+            450
+          ],
+          "q_after": [
+            1123,
+            468,
+            694
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            5,
+            0,
+            6
+          ],
+          "bus_pax": [
+            200,
+            0,
+            240
+          ],
+          "taxis": [
+            0,
+            0,
+            55
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            165
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 10,
+          "arr": [
+            1147,
+            194,
+            310
+          ],
+          "q_after": [
+            2132,
+            662,
+            965
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            46,
+            0,
+            13
+          ],
+          "taxi_pax": [
+            138,
+            0,
+            39
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            270
+          ]
+        },
+        {
+          "t": 11,
+          "arr": [
+            624,
+            102,
+            166
+          ],
+          "q_after": [
+            2594,
+            764,
+            1131
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            54,
+            0,
+            0
+          ],
+          "taxi_pax": [
+            162,
+            0,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            462,
+            0,
+            436
+          ]
+        },
+        {
+          "t": 12,
+          "arr": [
+            50,
+            45,
+            75
+          ],
+          "q_after": [
+            2317,
+            809,
+            762
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            5,
+            0,
+            12
+          ],
+          "bus_pax": [
+            180,
+            0,
+            432
+          ],
+          "taxis": [
+            49,
+            0,
+            4
+          ],
+          "taxi_pax": [
+            147,
+            0,
+            12
+          ],
+          "bus_avail_after": 0,
+          "congested": true,
+          "corr_ov": [
+            185,
+            0,
+            67
+          ]
+        },
+        {
+          "t": 13,
+          "arr": [
+            28,
+            25,
+            42
+          ],
+          "q_after": [
+            1982,
+            634,
+            693
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            10,
+            37
+          ],
+          "taxi_pax": [
+            0,
+            30,
+            111
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 14,
+          "arr": [
+            20,
+            18,
+            31
+          ],
+          "q_after": [
+            1479,
+            332,
+            684
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            4,
+            0,
+            1
+          ],
+          "bus_pax": [
+            160,
+            0,
+            40
+          ],
+          "taxis": [
+            0,
+            50,
+            0
+          ],
+          "taxi_pax": [
+            0,
+            150,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 15,
+          "arr": [
+            18,
+            16,
+            28
+          ],
+          "q_after": [
+            974,
+            15,
+            672
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            4,
+            1,
+            1
+          ],
+          "bus_pax": [
+            160,
+            40,
+            40
+          ],
+          "taxis": [
+            0,
+            41,
+            0
+          ],
+          "taxi_pax": [
+            0,
+            123,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "blind": {
+      "policy": "仅固定指标+滚动MILP",
+      "mean_wait": 40.56,
+      "remaining": 1850.3,
+      "overflow_ph": 1925.0,
+      "congested": 3,
+      "cost": 93905,
+      "records": [
+        {
+          "t": 0,
+          "arr": [
+            193,
+            161,
+            205
+          ],
+          "q_after": [
+            1076,
+            1085,
+            1588
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 28,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            893
+          ]
+        },
+        {
+          "t": 1,
+          "arr": [
+            316,
+            264,
+            345
+          ],
+          "q_after": [
+            586,
+            675,
+            1110
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            5,
+            12
+          ],
+          "bus_pax": [
+            0,
+            180,
+            432
+          ],
+          "taxis": [
+            0,
+            3,
+            72
+          ],
+          "taxi_pax": [
+            0,
+            9,
+            216
+          ],
+          "bus_avail_after": 11,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            415
+          ]
+        },
+        {
+          "t": 2,
+          "arr": [
+            323,
+            272,
+            363
+          ],
+          "q_after": [
+            103,
+            462,
+            612
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            11
+          ],
+          "bus_pax": [
+            0,
+            0,
+            440
+          ],
+          "taxis": [
+            0,
+            0,
+            82
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            246
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3,
+          "arr": [
+            227,
+            192,
+            262
+          ],
+          "q_after": [
+            0,
+            169,
+            483
+          ],
+          "metro": [
+            330,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            72
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            216
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 4,
+          "arr": [
+            143,
+            121,
+            170
+          ],
+          "q_after": [
+            0,
+            0,
+            238
+          ],
+          "metro": [
+            143,
+            290,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 5,
+          "arr": [
+            156,
+            133,
+            190
+          ],
+          "q_after": [
+            156,
+            118,
+            51
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            5
+          ],
+          "bus_pax": [
+            0,
+            0,
+            200
+          ],
+          "taxis": [
+            0,
+            5,
+            59
+          ],
+          "taxi_pax": [
+            0,
+            15,
+            177
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "arr": [
+            242,
+            208,
+            303
+          ],
+          "q_after": [
+            302,
+            248,
+            333
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            32,
+            26,
+            7
+          ],
+          "taxi_pax": [
+            96,
+            78,
+            21
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 7,
+          "arr": [
+            286,
+            247,
+            370
+          ],
+          "q_after": [
+            585,
+            297,
+            703
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            1,
+            66,
+            0
+          ],
+          "taxi_pax": [
+            3,
+            198,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "t": 8,
+          "arr": [
+            327,
+            284,
+            434
+          ],
+          "q_after": [
+            714,
+            182,
+            915
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            11,
+            6
+          ],
+          "bus_pax": [
+            0,
+            396,
+            216
+          ],
+          "taxis": [
+            66,
+            1,
+            2
+          ],
+          "taxi_pax": [
+            198,
+            3,
+            6
+          ],
+          "bus_avail_after": 6,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            220
+          ]
+        },
+        {
+          "t": 9,
+          "arr": [
+            330,
+            288,
+            450
+          ],
+          "q_after": [
+            1044,
+            230,
+            1200
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            6,
+            0
+          ],
+          "bus_pax": [
+            0,
+            240,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            55
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            165
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            505
+          ]
+        },
+        {
+          "t": 10,
+          "arr": [
+            1147,
+            194,
+            310
+          ],
+          "q_after": [
+            2191,
+            424,
+            1333
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            59
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            177
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            59,
+            0,
+            638
+          ]
+        },
+        {
+          "t": 11,
+          "arr": [
+            624,
+            102,
+            166
+          ],
+          "q_after": [
+            2453,
+            526,
+            1499
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            5,
+            0,
+            0
+          ],
+          "bus_pax": [
+            200,
+            0,
+            0
+          ],
+          "taxis": [
+            54,
+            0,
+            0
+          ],
+          "taxi_pax": [
+            162,
+            0,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            321,
+            0,
+            804
+          ]
+        },
+        {
+          "t": 12,
+          "arr": [
+            50,
+            45,
+            75
+          ],
+          "q_after": [
+            1948,
+            499,
+            1430
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            11,
+            2,
+            4
+          ],
+          "bus_pax": [
+            396,
+            72,
+            144
+          ],
+          "taxis": [
+            53,
+            0,
+            0
+          ],
+          "taxi_pax": [
+            159,
+            0,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            735
+          ]
+        },
+        {
+          "t": 13,
+          "arr": [
+            28,
+            25,
+            42
+          ],
+          "q_after": [
+            1472,
+            354,
+            1472
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            47,
+            0,
+            0
+          ],
+          "taxi_pax": [
+            141,
+            0,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            777
+          ]
+        },
+        {
+          "t": 14,
+          "arr": [
+            20,
+            18,
+            31
+          ],
+          "q_after": [
+            982,
+            202,
+            1500
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            49,
+            0,
+            1
+          ],
+          "taxi_pax": [
+            147,
+            0,
+            3
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            805
+          ]
+        },
+        {
+          "t": 15,
+          "arr": [
+            18,
+            16,
+            28
+          ],
+          "q_after": [
+            362,
+            0,
+            1488
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            5,
+            0,
+            1
+          ],
+          "bus_pax": [
+            200,
+            0,
+            40
+          ],
+          "taxis": [
+            25,
+            16,
+            0
+          ],
+          "taxi_pax": [
+            75,
+            48,
+            0
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            793
+          ]
+        }
+      ]
+    },
+    "greedy": {
+      "policy": "贪心规则",
+      "mean_wait": 45.23,
+      "remaining": 2035.3,
+      "overflow_ph": 2593.9,
+      "congested": 2,
+      "cost": 95045,
+      "records": [
+        {
+          "t": 0,
+          "arr": [
+            193,
+            161,
+            205
+          ],
+          "q_after": [
+            1013,
+            1019,
+            1717
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            21,
+            22,
+            37
+          ],
+          "taxi_pax": [
+            63,
+            66,
+            111
+          ],
+          "bus_avail_after": 28,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            1022
+          ]
+        },
+        {
+          "t": 1,
+          "arr": [
+            316,
+            264,
+            345
+          ],
+          "q_after": [
+            379,
+            597,
+            1395
+          ],
+          "metro": [
+            806,
+            485,
+            175
+          ],
+          "buses": [
+            3,
+            4,
+            10
+          ],
+          "bus_pax": [
+            108,
+            144,
+            360
+          ],
+          "taxis": [
+            12,
+            19,
+            44
+          ],
+          "taxi_pax": [
+            36,
+            57,
+            132
+          ],
+          "bus_avail_after": 11,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            700
+          ]
+        },
+        {
+          "t": 2,
+          "arr": [
+            323,
+            272,
+            363
+          ],
+          "q_after": [
+            0,
+            256,
+            1025
+          ],
+          "metro": [
+            702,
+            485,
+            175
+          ],
+          "buses": [
+            0,
+            2,
+            9
+          ],
+          "bus_pax": [
+            0,
+            80,
+            360
+          ],
+          "taxis": [
+            0,
+            16,
+            66
+          ],
+          "taxi_pax": [
+            0,
+            48,
+            198
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            330
+          ]
+        },
+        {
+          "t": 3,
+          "arr": [
+            227,
+            192,
+            262
+          ],
+          "q_after": [
+            0,
+            0,
+            896
+          ],
+          "metro": [
+            227,
+            448,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            72
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            216
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            201
+          ]
+        },
+        {
+          "t": 4,
+          "arr": [
+            143,
+            121,
+            170
+          ],
+          "q_after": [
+            0,
+            0,
+            651
+          ],
+          "metro": [
+            143,
+            121,
+            175
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            0,
+            0,
+            80
+          ],
+          "taxi_pax": [
+            0,
+            0,
+            240
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 5,
+          "arr": [
+            156,
+            133,
+            190
+          ],
+          "q_after": [
+            92,
+            75,
+            531
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            1,
+            1,
+            4
+          ],
+          "bus_pax": [
+            40,
+            40,
+            160
+          ],
+          "taxis": [
+            8,
+            6,
+            50
+          ],
+          "taxi_pax": [
+            24,
+            18,
+            150
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 6,
+          "arr": [
+            242,
+            208,
+            303
+          ],
+          "q_after": [
+            289,
+            244,
+            723
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            0,
+            0,
+            0
+          ],
+          "bus_pax": [
+            0,
+            0,
+            0
+          ],
+          "taxis": [
+            15,
+            13,
+            37
+          ],
+          "taxi_pax": [
+            45,
+            39,
+            111
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "t": 7,
+          "arr": [
+            286,
+            247,
+            370
+          ],
+          "q_after": [
+            484,
+            406,
+            948
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            1,
+            1,
+            1
+          ],
+          "bus_pax": [
+            40,
+            40,
+            40
+          ],
+          "taxis": [
+            17,
+            15,
+            35
+          ],
+          "taxi_pax": [
+            51,
+            45,
+            105
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            253
+          ]
+        },
+        {
+          "t": 8,
+          "arr": [
+            327,
+            284,
+            434
+          ],
+          "q_after": [
+            574,
+            495,
+            995
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            5,
+            4,
+            8
+          ],
+          "bus_pax": [
+            180,
+            144,
+            288
+          ],
+          "taxis": [
+            19,
+            17,
+            33
+          ],
+          "taxi_pax": [
+            57,
+            51,
+            99
+          ],
+          "bus_avail_after": 3,
+          "congested": true,
+          "corr_ov": [
+            0,
+            0,
+            300
+          ]
+        },
+        {
+          "t": 9,
+          "arr": [
+            330,
+            288,
+            450
+          ],
+          "q_after": [
+            816,
+            704,
+            1327
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            1,
+            1,
+            1
+          ],
+          "bus_pax": [
+            40,
+            40,
+            40
+          ],
+          "taxis": [
+            16,
+            13,
+            26
+          ],
+          "taxi_pax": [
+            48,
+            39,
+            78
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            632
+          ]
+        },
+        {
+          "t": 10,
+          "arr": [
+            1147,
+            194,
+            310
+          ],
+          "q_after": [
+            1845,
+            862,
+            1534
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            1,
+            0,
+            1
+          ],
+          "bus_pax": [
+            40,
+            0,
+            40
+          ],
+          "taxis": [
+            26,
+            12,
+            21
+          ],
+          "taxi_pax": [
+            78,
+            36,
+            63
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            839
+          ]
+        },
+        {
+          "t": 11,
+          "arr": [
+            624,
+            102,
+            166
+          ],
+          "q_after": [
+            2311,
+            894,
+            1606
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            2,
+            1,
+            1
+          ],
+          "bus_pax": [
+            80,
+            40,
+            40
+          ],
+          "taxis": [
+            26,
+            10,
+            18
+          ],
+          "taxi_pax": [
+            78,
+            30,
+            54
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            179,
+            0,
+            911
+          ]
+        },
+        {
+          "t": 12,
+          "arr": [
+            50,
+            45,
+            75
+          ],
+          "q_after": [
+            2166,
+            869,
+            1547
+          ],
+          "metro": [
+            0,
+            0,
+            0
+          ],
+          "buses": [
+            3,
+            1,
+            2
+          ],
+          "bus_pax": [
+            120,
+            40,
+            80
+          ],
+          "taxis": [
+            25,
+            10,
+            18
+          ],
+          "taxi_pax": [
+            75,
+            30,
+            54
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            34,
+            0,
+            852
+          ]
+        },
+        {
+          "t": 13,
+          "arr": [
+            28,
+            25,
+            42
+          ],
+          "q_after": [
+            1728,
+            700,
+            1535
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            1,
+            0,
+            0
+          ],
+          "bus_pax": [
+            40,
+            0,
+            0
+          ],
+          "taxis": [
+            21,
+            8,
+            18
+          ],
+          "taxi_pax": [
+            63,
+            24,
+            54
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            840
+          ]
+        },
+        {
+          "t": 14,
+          "arr": [
+            20,
+            18,
+            31
+          ],
+          "q_after": [
+            1205,
+            484,
+            1380
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            3,
+            1,
+            3
+          ],
+          "bus_pax": [
+            120,
+            40,
+            120
+          ],
+          "taxis": [
+            20,
+            8,
+            22
+          ],
+          "taxi_pax": [
+            60,
+            24,
+            66
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            685
+          ]
+        },
+        {
+          "t": 15,
+          "arr": [
+            18,
+            16,
+            28
+          ],
+          "q_after": [
+            661,
+            272,
+            1102
+          ],
+          "metro": [
+            363,
+            170,
+            0
+          ],
+          "buses": [
+            4,
+            1,
+            6
+          ],
+          "bus_pax": [
+            160,
+            40,
+            240
+          ],
+          "taxis": [
+            13,
+            6,
+            22
+          ],
+          "taxi_pax": [
+            39,
+            18,
+            66
+          ],
+          "bus_avail_after": 0,
+          "congested": false,
+          "corr_ov": [
+            0,
+            0,
+            407
+          ]
+        }
+      ]
+    }
+  }
+}

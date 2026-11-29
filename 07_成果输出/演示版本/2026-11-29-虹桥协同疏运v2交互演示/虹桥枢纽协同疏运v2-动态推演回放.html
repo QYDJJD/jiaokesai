@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>虹桥枢纽突发冲击动态推演回放（真实 PPO 神经网络 + 滚动 MILP）</title>
+  <style>
+    :root {
+      --background: #0b1220;
+      --card: #111a2e;
+      --content: #17233d;
+      --border: #253659;
+      --foreground: #e6edf7;
+      --muted-foreground: #93a4c3;
+      --primary: #38bdf8;
+      --primary-foreground: #0b1220;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --chart-1: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; background: var(--background); color: var(--foreground); line-height: 1.5; }
+    .max-w-7xl { max-width: 1280px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .p-4 { padding: 16px; }
+    .p-3\.5 { padding: 14px; }
+    .p-2\.5 { padding: 10px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-0\.5 { padding-left: 2px; padding-right: 2px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mb-2 { margin-bottom: 8px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-full { border-radius: 999px; }
+    .rounded { border-radius: 4px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .bg-\[var\(--background\)\] { background: var(--background); }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--content\)\] { background: var(--content); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); }
+    .bg-\[var\(--success\)\] { background: var(--success); }
+    .bg-\[var\(--warning\)\] { background: var(--warning); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .text-base { font-size: 16px; }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 12px; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-4 { gap: 16px; }
+    .gap-3 { gap: 12px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-2 { gap: 8px; }
+    .gap-1\.5 { gap: 6px; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: 1fr; }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) { .sm\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } }
+    .w-full { width: 100%; }
+    .h-auto { height: auto; }
+    .w-2 { width: 8px; }
+    .h-2 { height: 8px; }
+    .w-3 { width: 12px; }
+    .h-1 { height: 4px; }
+    .inline-block { display: inline-block; }
+    .cursor-pointer { cursor: pointer; }
+    button, select { color: inherit; }
+    @keyframes flowDash { to { stroke-dashoffset: -28; } }
+    .flow-line { stroke-dasharray: 8 6; animation: flowDash 0.85s linear infinite; }
+    @keyframes pulseAlert { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .pulse-alert { animation: pulseAlert 1s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base font-bold">上海虹桥枢纽突发冲击 · 动态动画推演回放</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">
+            真实模型轨迹：ppo_v2_guidance_seed_202.zip + HiGHS MILP
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          场景 REPLAY_20（复合突发：23:15地铁中断 + 00:30中心城区突发+926人二次冲击 + 远郊候车区安全容量仅695人 · 车队28辆 · 泊位名义上限11辆/时段）
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="text-[var(--muted-foreground)]">右侧对比基线：</span>
+        <select id="baseline-select" onchange="renderFrame()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-semibold">
+          <option value="mpc">情景补全+纯滚动MILP (超容 799.8 人时)</option>
+          <option value="blind">仅固定指标+滚动MILP (超容 1925.0 人时)</option>
+          <option value="greedy">贪心规则 (超容 2593.9 人时)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Playback Control Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-play" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            ▶ 播放推演
+          </button>
+          <button onclick="stepFrame(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">◀ 上一时段</button>
+          <button onclick="stepFrame(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">下一时段 ▶</button>
+          <button onclick="resetPlay()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">↺ 重置</button>
+          <select id="speed-select" onchange="updateSpeed()" class="px-2 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="1400">0.7x 慢速讲解</option>
+            <option value="950" selected>1.0x 标准速度</option>
+            <option value="480">2.0x 快速回放</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="clock-badge" class="font-mono text-sm font-extrabold text-[var(--primary)]">22:00 (时段 t=0 / 15)</span>
+          <span id="event-banner" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--content)] border border-[var(--border)]">常态晚点接入</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <input id="time-slider" type="range" min="0" max="15" step="1" value="0" oninput="onScrub(this.value)" class="w-full accent-[var(--primary)]" />
+      </div>
+      <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono px-0.5">
+        <span>22:00 (t0)</span>
+        <span>23:15 地铁停运(t5)</span>
+        <span>23:45 风险预警(t7)</span>
+        <span class="text-[var(--error)] font-bold">00:30 +926人冲击(t10)</span>
+        <span>01:15 地铁恢复(t13)</span>
+        <span>01:45 (t15)</span>
+      </div>
+    </div>
+
+    <!-- PPO Live Neural Network Telemetry -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="text-xs font-bold flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          PPO 神经网络实时遥测输出（42维动态状态 → 5维高层引导动作）
+        </div>
+        <span id="ppo-risk-pill" class="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)]">风险信号: 0.35</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">公交预留比例</div>
+          <div id="tel-reserve" class="text-base font-extrabold font-mono text-[var(--chart-1)] mt-0.5">33.3%</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">泊位流控门限 (Bay Guard)</div>
+          <div id="tel-bayguard" class="text-base font-extrabold mt-0.5 text-[var(--success)]">已启用 (≤11辆)</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">C0 中心城区权重</div>
+          <div id="tel-w0" class="text-base font-extrabold font-mono mt-0.5">1.06</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">C1 虹桥周边权重</div>
+          <div id="tel-w1" class="text-base font-extrabold font-mono mt-0.5">1.51</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">C2 远郊盲区权重</div>
+          <div id="tel-w2" class="text-base font-extrabold font-mono text-[var(--warning)] mt-0.5">1.70</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Animated Hub Views -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Left: PPO-Guided Rolling MILP -->
+      <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold text-[var(--success)]">我方方法：情景补全 + PPO引导滚动MILP</div>
+            <div id="ppo-summary-line" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
+          </div>
+          <span id="ppo-bay-badge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--content)] border border-[var(--border)]">泊位正常</span>
+        </div>
+        <div id="svg-ppo" class="w-full"></div>
+      </div>
+
+      <!-- Right: Selected Baseline -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div id="base-title" class="text-sm font-bold text-[var(--warning)]">对比基线：情景补全 + 纯滚动MILP</div>
+            <div id="base-summary-line" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
+          </div>
+          <span id="base-bay-badge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--content)] border border-[var(--border)]">泊位正常</span>
+        </div>
+        <div id="svg-base" class="w-full"></div>
+      </div>
+    </div>
+
+    <!-- Synchronized Live Cumulative Overflow & Total Queue Curves -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold">同步演化曲线：全枢纽总滞留人数 &amp; 累计安全超容（实时跟随播放进度）</h2>
+        <div class="flex gap-4 text-xs">
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1 rounded bg-[var(--success)]"></span>PPO引导滚动MILP</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1 rounded bg-[var(--warning)]"></span>当前对比基线</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="chart-queue" class="w-full"></div>
+        <div id="chart-overflow" class="w-full"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const REPLAY = {"scenario":{"id":"REPLAY_20","profile":"mixed_compound_disruption","bus_fleet":28,"bus_bay_nominal":11,"bus_bay_hard_cap":17,"bus_cycles":[5,3,6],"bus_capacity":40.0,"corridor_safety":[2132,1558,695],"hub_safety":3859,"shock_period":10,"shock_corridor":0,"shock_surge":926,"metro_shock":true},"ppo_telemetry":[{"period":0,"reserve_ratio":0.333,"weights":[1.06,1.51,1.7],"bay_guard_active":false,"risk_signal":0.35},{"period":1,"reserve_ratio":0.33,"weights":[1.59,1.64,1.42],"bay_guard_active":true,"risk_signal":0.35},{"period":2,"reserve_ratio":0.217,"weights":[1.14,1.59,1.5],"bay_guard_active":true,"risk_signal":0.35},{"period":3,"reserve_ratio":0.094,"weights":[0.84,1.32,1.56],"bay_guard_active":true,"risk_signal":0.35},{"period":4,"reserve_ratio":0.014,"weights":[0.64,1.19,1.6],"bay_guard_active":true,"risk_signal":0.35},{"period":5,"reserve_ratio":0.0,"weights":[0.57,1.14,1.68],"bay_guard_active":true,"risk_signal":0.35},{"period":6,"reserve_ratio":0.0,"weights":[0.55,1.0,1.85],"bay_guard_active":true,"risk_signal":0.35},{"period":7,"reserve_ratio":0.0,"weights":[0.55,1.02,1.65],"bay_guard_active":true,"risk_signal":1.0},{"period":8,"reserve_ratio":0.0,"weights":[0.55,0.87,1.75],"bay_guard_active":true,"risk_signal":1.0},{"period":9,"reserve_ratio":0.0,"weights":[0.55,0.95,1.76],"bay_guard_active":true,"risk_signal":1.0},{"period":10,"reserve_ratio":0.0,"weights":[0.55,1.13,1.72],"bay_guard_active":true,"risk_signal":1.0},{"period":11,"reserve_ratio":0.0,"weights":[0.55,0.99,1.88],"bay_guard_active":true,"risk_signal":1.0},{"period":12,"reserve_ratio":0.0,"weights":[0.55,0.89,2.13],"bay_guard_active":true,"risk_signal":0.35},{"period":13,"reserve_ratio":0.0,"weights":[0.55,0.81,2.14],"bay_guard_active":true,"risk_signal":0.35},{"period":14,"reserve_ratio":0.0,"weights":[0.55,0.99,2.02],"bay_guard_active":true,"risk_signal":0.35},{"period":15,"reserve_ratio":0.0,"weights":[0.55,1.37,1.81],"bay_guard_active":true,"risk_signal":0.35}],"runs":{"ppo":{"policy":"情景补全+PPO引导滚动MILP","mean_wait":37.74,"remaining":1217.3,"overflow_ph":407.3,"congested":0,"cost":104695,"records":[{"t":0,"arr":[193,161,205],"q_after":[1076,1085,1588],"metro":[806,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":28,"congested":false,"corr_ov":[0,0,893]},{"t":1,"arr":[316,264,345],"q_after":[586,864,1093],"metro":[806,485,175],"buses":[0,0,11],"bus_pax":[0,0,440],"taxis":[0,0,75],"taxi_pax":[0,0,225],"bus_avail_after":17,"congested":false,"corr_ov":[0,0,398]},{"t":2,"arr":[323,272,363],"q_after":[103,571,675],"metro":[806,485,175],"buses":[0,2,9],"bus_pax":[0,80,360],"taxis":[0,0,82],"taxi_pax":[0,0,246],"bus_avail_after":6,"congested":false,"corr_ov":[0,0,0]},{"t":3,"arr":[227,192,262],"q_after":[0,278,346],"metro":[330,485,175],"buses":[0,0,5],"bus_pax":[0,0,200],"taxis":[0,0,72],"taxi_pax":[0,0,216],"bus_avail_after":1,"congested":false,"corr_ov":[0,0,0]},{"t":4,"arr":[143,121,170],"q_after":[0,0,101],"metro":[143,399,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":1,"congested":false,"corr_ov":[0,0,0]},{"t":5,"arr":[156,133,190],"q_after":[156,93,19],"metro":[0,0,0],"buses":[0,1,2],"bus_pax":[0,40,80],"taxis":[0,0,64],"taxi_pax":[0,0,192],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":6,"arr":[242,208,303],"q_after":[398,301,127],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,65],"taxi_pax":[0,0,195],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":7,"arr":[286,247,370],"q_after":[684,108,296],"metro":[0,0,0],"buses":[0,11,0],"bus_pax":[0,440,0],"taxis":[0,0,67],"taxi_pax":[0,0,201],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":8,"arr":[327,284,434],"q_after":[1011,392,123],"metro":[0,0,0],"buses":[0,0,10],"bus_pax":[0,0,400],"taxis":[0,0,69],"taxi_pax":[0,0,207],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":9,"arr":[330,288,450],"q_after":[1301,640,288],"metro":[0,0,0],"buses":[1,1,3],"bus_pax":[40,40,120],"taxis":[0,0,55],"taxi_pax":[0,0,165],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":10,"arr":[1147,194,310],"q_after":[1932,834,497],"metro":[0,0,0],"buses":[9,0,2],"bus_pax":[360,0,80],"taxis":[52,0,7],"taxi_pax":[156,0,21],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":11,"arr":[624,102,166],"q_after":[2314,936,663],"metro":[0,0,0],"buses":[2,0,0],"bus_pax":[80,0,0],"taxis":[54,0,0],"taxi_pax":[162,0,0],"bus_avail_after":0,"congested":false,"corr_ov":[182,0,0]},{"t":12,"arr":[50,45,75],"q_after":[2208,981,695],"metro":[0,0,0],"buses":[0,0,1],"bus_pax":[0,0,40],"taxis":[52,0,1],"taxi_pax":[156,0,3],"bus_avail_after":0,"congested":false,"corr_ov":[76,0,0]},{"t":13,"arr":[28,25,42],"q_after":[1873,836,596],"metro":[363,170,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,47],"taxi_pax":[0,0,141],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":14,"arr":[20,18,31],"q_after":[1530,684,37],"metro":[363,170,0],"buses":[0,0,11],"bus_pax":[0,0,440],"taxis":[0,0,50],"taxi_pax":[0,0,150],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":15,"arr":[18,16,28],"q_after":[1185,31,1],"metro":[363,170,0],"buses":[0,10,1],"bus_pax":[0,400,40],"taxis":[0,33,8],"taxi_pax":[0,99,24],"bus_avail_after":1,"congested":false,"corr_ov":[0,0,0]}]},"mpc":{"policy":"情景补全+滚动MILP","mean_wait":39.9,"remaining":1661.3,"overflow_ph":799.8,"congested":3,"cost":101025,"records":[{"t":0,"arr":[193,161,205],"q_after":[1076,1085,1588],"metro":[806,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":28,"congested":false,"corr_ov":[0,0,893]},{"t":1,"arr":[316,264,345],"q_after":[586,864,921],"metro":[806,485,175],"buses":[0,0,17],"bus_pax":[0,0,612],"taxis":[0,0,75],"taxi_pax":[0,0,225],"bus_avail_after":11,"congested":true,"corr_ov":[0,0,226]},{"t":2,"arr":[323,272,363],"q_after":[103,571,503],"metro":[806,485,175],"buses":[0,2,9],"bus_pax":[0,80,360],"taxis":[0,0,82],"taxi_pax":[0,0,246],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":3,"arr":[227,192,262],"q_after":[0,278,374],"metro":[330,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,72],"taxi_pax":[0,0,216],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":4,"arr":[143,121,170],"q_after":[0,0,129],"metro":[143,399,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":5,"arr":[156,133,190],"q_after":[156,53,127],"metro":[0,0,0],"buses":[0,2,0],"bus_pax":[0,80,0],"taxis":[0,0,64],"taxi_pax":[0,0,192],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":6,"arr":[242,208,303],"q_after":[398,261,235],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,65],"taxi_pax":[0,0,195],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":7,"arr":[286,247,370],"q_after":[666,508,422],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[6,0,61],"taxi_pax":[18,0,183],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":8,"arr":[327,284,434],"q_after":[993,180,649],"metro":[0,0,0],"buses":[0,17,0],"bus_pax":[0,612,0],"taxis":[0,0,69],"taxi_pax":[0,0,207],"bus_avail_after":11,"congested":true,"corr_ov":[0,0,0]},{"t":9,"arr":[330,288,450],"q_after":[1123,468,694],"metro":[0,0,0],"buses":[5,0,6],"bus_pax":[200,0,240],"taxis":[0,0,55],"taxi_pax":[0,0,165],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":10,"arr":[1147,194,310],"q_after":[2132,662,965],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[46,0,13],"taxi_pax":[138,0,39],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,270]},{"t":11,"arr":[624,102,166],"q_after":[2594,764,1131],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[54,0,0],"taxi_pax":[162,0,0],"bus_avail_after":0,"congested":false,"corr_ov":[462,0,436]},{"t":12,"arr":[50,45,75],"q_after":[2317,809,762],"metro":[0,0,0],"buses":[5,0,12],"bus_pax":[180,0,432],"taxis":[49,0,4],"taxi_pax":[147,0,12],"bus_avail_after":0,"congested":true,"corr_ov":[185,0,67]},{"t":13,"arr":[28,25,42],"q_after":[1982,634,693],"metro":[363,170,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,10,37],"taxi_pax":[0,30,111],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":14,"arr":[20,18,31],"q_after":[1479,332,684],"metro":[363,170,0],"buses":[4,0,1],"bus_pax":[160,0,40],"taxis":[0,50,0],"taxi_pax":[0,150,0],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":15,"arr":[18,16,28],"q_after":[974,15,672],"metro":[363,170,0],"buses":[4,1,1],"bus_pax":[160,40,40],"taxis":[0,41,0],"taxi_pax":[0,123,0],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]}]},"blind":{"policy":"仅固定指标+滚动MILP","mean_wait":40.56,"remaining":1850.3,"overflow_ph":1925.0,"congested":3,"cost":93905,"records":[{"t":0,"arr":[193,161,205],"q_after":[1076,1085,1588],"metro":[806,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":28,"congested":false,"corr_ov":[0,0,893]},{"t":1,"arr":[316,264,345],"q_after":[586,675,1110],"metro":[806,485,175],"buses":[0,5,12],"bus_pax":[0,180,432],"taxis":[0,3,72],"taxi_pax":[0,9,216],"bus_avail_after":11,"congested":true,"corr_ov":[0,0,415]},{"t":2,"arr":[323,272,363],"q_after":[103,462,612],"metro":[806,485,175],"buses":[0,0,11],"bus_pax":[0,0,440],"taxis":[0,0,82],"taxi_pax":[0,0,246],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":3,"arr":[227,192,262],"q_after":[0,169,483],"metro":[330,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,72],"taxi_pax":[0,0,216],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":4,"arr":[143,121,170],"q_after":[0,0,238],"metro":[143,290,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":5,"arr":[156,133,190],"q_after":[156,118,51],"metro":[0,0,0],"buses":[0,0,5],"bus_pax":[0,0,200],"taxis":[0,5,59],"taxi_pax":[0,15,177],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":6,"arr":[242,208,303],"q_after":[302,248,333],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[32,26,7],"taxi_pax":[96,78,21],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":7,"arr":[286,247,370],"q_after":[585,297,703],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[1,66,0],"taxi_pax":[3,198,0],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,8]},{"t":8,"arr":[327,284,434],"q_after":[714,182,915],"metro":[0,0,0],"buses":[0,11,6],"bus_pax":[0,396,216],"taxis":[66,1,2],"taxi_pax":[198,3,6],"bus_avail_after":6,"congested":true,"corr_ov":[0,0,220]},{"t":9,"arr":[330,288,450],"q_after":[1044,230,1200],"metro":[0,0,0],"buses":[0,6,0],"bus_pax":[0,240,0],"taxis":[0,0,55],"taxi_pax":[0,0,165],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,505]},{"t":10,"arr":[1147,194,310],"q_after":[2191,424,1333],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,59],"taxi_pax":[0,0,177],"bus_avail_after":0,"congested":false,"corr_ov":[59,0,638]},{"t":11,"arr":[624,102,166],"q_after":[2453,526,1499],"metro":[0,0,0],"buses":[5,0,0],"bus_pax":[200,0,0],"taxis":[54,0,0],"taxi_pax":[162,0,0],"bus_avail_after":0,"congested":false,"corr_ov":[321,0,804]},{"t":12,"arr":[50,45,75],"q_after":[1948,499,1430],"metro":[0,0,0],"buses":[11,2,4],"bus_pax":[396,72,144],"taxis":[53,0,0],"taxi_pax":[159,0,0],"bus_avail_after":0,"congested":true,"corr_ov":[0,0,735]},{"t":13,"arr":[28,25,42],"q_after":[1472,354,1472],"metro":[363,170,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[47,0,0],"taxi_pax":[141,0,0],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,777]},{"t":14,"arr":[20,18,31],"q_after":[982,202,1500],"metro":[363,170,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[49,0,1],"taxi_pax":[147,0,3],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,805]},{"t":15,"arr":[18,16,28],"q_after":[362,0,1488],"metro":[363,170,0],"buses":[5,0,1],"bus_pax":[200,0,40],"taxis":[25,16,0],"taxi_pax":[75,48,0],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,793]}]},"greedy":{"policy":"贪心规则","mean_wait":45.23,"remaining":2035.3,"overflow_ph":2593.9,"congested":2,"cost":95045,"records":[{"t":0,"arr":[193,161,205],"q_after":[1013,1019,1717],"metro":[806,485,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[21,22,37],"taxi_pax":[63,66,111],"bus_avail_after":28,"congested":false,"corr_ov":[0,0,1022]},{"t":1,"arr":[316,264,345],"q_after":[379,597,1395],"metro":[806,485,175],"buses":[3,4,10],"bus_pax":[108,144,360],"taxis":[12,19,44],"taxi_pax":[36,57,132],"bus_avail_after":11,"congested":true,"corr_ov":[0,0,700]},{"t":2,"arr":[323,272,363],"q_after":[0,256,1025],"metro":[702,485,175],"buses":[0,2,9],"bus_pax":[0,80,360],"taxis":[0,16,66],"taxi_pax":[0,48,198],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,330]},{"t":3,"arr":[227,192,262],"q_after":[0,0,896],"metro":[227,448,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,72],"taxi_pax":[0,0,216],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,201]},{"t":4,"arr":[143,121,170],"q_after":[0,0,651],"metro":[143,121,175],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[0,0,80],"taxi_pax":[0,0,240],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":5,"arr":[156,133,190],"q_after":[92,75,531],"metro":[0,0,0],"buses":[1,1,4],"bus_pax":[40,40,160],"taxis":[8,6,50],"taxi_pax":[24,18,150],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,0]},{"t":6,"arr":[242,208,303],"q_after":[289,244,723],"metro":[0,0,0],"buses":[0,0,0],"bus_pax":[0,0,0],"taxis":[15,13,37],"taxi_pax":[45,39,111],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,28]},{"t":7,"arr":[286,247,370],"q_after":[484,406,948],"metro":[0,0,0],"buses":[1,1,1],"bus_pax":[40,40,40],"taxis":[17,15,35],"taxi_pax":[51,45,105],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,253]},{"t":8,"arr":[327,284,434],"q_after":[574,495,995],"metro":[0,0,0],"buses":[5,4,8],"bus_pax":[180,144,288],"taxis":[19,17,33],"taxi_pax":[57,51,99],"bus_avail_after":3,"congested":true,"corr_ov":[0,0,300]},{"t":9,"arr":[330,288,450],"q_after":[816,704,1327],"metro":[0,0,0],"buses":[1,1,1],"bus_pax":[40,40,40],"taxis":[16,13,26],"taxi_pax":[48,39,78],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,632]},{"t":10,"arr":[1147,194,310],"q_after":[1845,862,1534],"metro":[0,0,0],"buses":[1,0,1],"bus_pax":[40,0,40],"taxis":[26,12,21],"taxi_pax":[78,36,63],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,839]},{"t":11,"arr":[624,102,166],"q_after":[2311,894,1606],"metro":[0,0,0],"buses":[2,1,1],"bus_pax":[80,40,40],"taxis":[26,10,18],"taxi_pax":[78,30,54],"bus_avail_after":0,"congested":false,"corr_ov":[179,0,911]},{"t":12,"arr":[50,45,75],"q_after":[2166,869,1547],"metro":[0,0,0],"buses":[3,1,2],"bus_pax":[120,40,80],"taxis":[25,10,18],"taxi_pax":[75,30,54],"bus_avail_after":0,"congested":false,"corr_ov":[34,0,852]},{"t":13,"arr":[28,25,42],"q_after":[1728,700,1535],"metro":[363,170,0],"buses":[1,0,0],"bus_pax":[40,0,0],"taxis":[21,8,18],"taxi_pax":[63,24,54],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,840]},{"t":14,"arr":[20,18,31],"q_after":[1205,484,1380],"metro":[363,170,0],"buses":[3,1,3],"bus_pax":[120,40,120],"taxis":[20,8,22],"taxi_pax":[60,24,66],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,685]},{"t":15,"arr":[18,16,28],"q_after":[661,272,1102],"metro":[363,170,0],"buses":[4,1,6],"bus_pax":[160,40,240],"taxis":[13,6,22],"taxi_pax":[39,18,66],"bus_avail_after":0,"congested":false,"corr_ov":[0,0,407]}]}}};
+
+const CORR_LABELS = ["C0 中心城区 (2/10号线)", "C1 虹桥周边 (17号线)", "C2 远郊夜间盲区"];
+let curT = 0;
+let playing = false;
+let timer = null;
+let speedMs = 950;
+
+function formatClock(t) {
+  const mins = 22 * 60 + t * 15;
+  const hh = String(Math.floor(mins / 60) % 24).padStart(2, '0');
+  const mm = String(mins % 60).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function eventTag(t) {
+  if (t === 10) return { text: "⚡ 突发二次冲击！中心城区 +926人脉冲到达", cls: "text-[var(--error)] border-[var(--error)] pulse-alert" };
+  if (t === 11) return { text: "⚡ 冲击余波持续 (+624人)", cls: "text-[var(--error)] border-[var(--error)]" };
+  if (t >= 7 && t <= 9) return { text: "⚠ 情景库高风险预警窗口 (risk=1.0)", cls: "text-[var(--warning)] border-[var(--warning)]" };
+  if (t >= 5 && t <= 6) return { text: "🚇 常规地铁末班停运 (全线运力=0)", cls: "text-[var(--warning)] border-[var(--warning)]" };
+  if (t >= 13) return { text: "✅ 应急地铁恢复运营 (C0/C1)", cls: "text-[var(--success)] border-[var(--success)]" };
+  return { text: "🚄 夜间高铁集中到达疏散中", cls: "text-[var(--chart-1)] border-[var(--border)]" };
+}
+
+function renderHubSvg(run, t) {
+  const rec = run.records[t];
+  const s = REPLAY.scenario;
+  const totalBus = rec.buses[0] + rec.buses[1] + rec.buses[2];
+  const totalArr = rec.arr[0] + rec.arr[1] + rec.arr[2];
+  const totalQ = rec.q_after[0] + rec.q_after[1] + rec.q_after[2];
+
+  const W = 540, H = 285;
+  const laneY = [54, 146, 238];
+  const maxBar = 2650;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+
+  // Hub node on left
+  svg += `<rect x="10" y="56" width="118" height="174" rx="12" fill="var(--content)" stroke="${t===10?'var(--error)':'var(--border)'}" stroke-width="${t===10?2.5:1.5}" />`;
+  svg += `<text x="69" y="84" text-anchor="middle" fill="var(--foreground)" font-size="12.5" font-weight="bold">上海虹桥枢纽</text>`;
+  svg += `<text x="69" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">本时段到达</text>`;
+  svg += `<text x="69" y="126" text-anchor="middle" fill="${t===10?'var(--error)':'var(--chart-1)'}" font-size="16" font-weight="bold">+${totalArr} 人</text>`;
+  svg += `<text x="69" y="152" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">全站处置后滞留</text>`;
+  svg += `<text x="69" y="172" text-anchor="middle" fill="var(--foreground)" font-size="15" font-weight="bold">${totalQ} 人</text>`;
+
+  // Boarding Bay Gauge inside Hub
+  const bayPct = Math.min(1, totalBus / s.bus_bay_hard_cap);
+  const bayColor = rec.congested ? 'var(--error)' : (totalBus > 0 ? 'var(--success)' : 'var(--muted-foreground)');
+  svg += `<text x="69" y="198" text-anchor="middle" fill="${bayColor}" font-size="10.5" font-weight="bold">公交发车 ${totalBus}/${s.bus_bay_nominal}辆</text>`;
+  svg += `<rect x="22" y="206" width="94" height="10" rx="5" fill="var(--background)" stroke="var(--border)" />`;
+  svg += `<rect x="22" y="206" width="${(94*bayPct).toFixed(1)}" height="10" rx="5" fill="${bayColor}" />`;
+  const nomX = 22 + 94 * (s.bus_bay_nominal / s.bus_bay_hard_cap);
+  svg += `<line x1="${nomX}" y1="203" x2="${nomX}" y2="219" stroke="var(--warning)" stroke-width="1.5" />`;
+
+  // 3 Corridor Lanes
+  for (let c = 0; c < 3; c++) {
+    const y = laneY[c];
+    const q = rec.q_after[c];
+    const cap = s.corridor_safety[c];
+    const ov = rec.corr_ov[c];
+    const served = rec.metro[c] + rec.bus_pax[c] + rec.taxi_pax[c];
+    const strokeW = served > 0 ? Math.max(2, Math.min(8, served / 140)) : 1.5;
+    const flowCol = ov > 0 ? 'var(--error)' : (served > 0 ? 'var(--chart-1)' : 'var(--border)');
+
+    // Animated flow pipe from Hub to Corridor Box
+    svg += `<path d="M 128 ${143} C 168 ${143}, 172 ${y}, 214 ${y}" fill="none" stroke="${flowCol}" stroke-width="${strokeW.toFixed(1)}" class="${served>0?'flow-line':''}" opacity="0.85" />`;
+
+    // Dispatch tag on pipe
+    svg += `<text x="172" y="${y - 8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">🚇${rec.metro[c]} 🚌${rec.buses[c]}辆 🚕${rec.taxis[c]}</text>`;
+
+    // Corridor Queue Card
+    const boxStroke = ov > 0 ? 'var(--error)' : 'var(--border)';
+    svg += `<rect x="216" y="${y - 34}" width="314" height="68" rx="10" fill="var(--content)" stroke="${boxStroke}" stroke-width="${ov>0?2.2:1.2}" />`;
+    svg += `<text x="228" y="${y - 16}" fill="var(--foreground)" font-size="11.5" font-weight="bold">${CORR_LABELS[c]}</text>`;
+    svg += `<text x="518" y="${y - 16}" text-anchor="end" fill="${ov>0?'var(--error)':'var(--success)'}" font-size="11.5" font-weight="bold">${ov>0 ? '⚠ 超容 +'+ov+'人' : '安全 ('+q+'人)'}</text>`;
+
+    // Queue Progress Bar + Safety Red Line
+    const barX = 228, barW = 290, barY = y - 4, barH = 16;
+    const qW = Math.min(barW, (q / maxBar) * barW);
+    const capX = barX + Math.min(barW, (cap / maxBar) * barW);
+    svg += `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="var(--background)" stroke="var(--border)" />`;
+    svg += `<rect x="${barX}" y="${barY}" width="${qW.toFixed(1)}" height="${barH}" rx="4" fill="${ov>0?'var(--error)':'var(--chart-1)'}" opacity="0.88" />`;
+    svg += `<line x1="${capX.toFixed(1)}" y1="${barY-4}" x2="${capX.toFixed(1)}" y2="${barY+barH+4}" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="3,2" />`;
+    svg += `<text x="${barX}" y="${y + 26}" fill="var(--muted-foreground)" font-size="10">安全线: ${cap}人 | 到达: +${rec.arr[c]} | 疏运: ${served}人</text>`;
+  }
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function renderTimelineCharts(baseKey, t) {
+  const ppo = REPLAY.runs.ppo.records;
+  const base = REPLAY.runs[baseKey].records;
+
+  const ppoQ = ppo.map(r => r.q_after[0]+r.q_after[1]+r.q_after[2]);
+  const baseQ = base.map(r => r.q_after[0]+r.q_after[1]+r.q_after[2]);
+
+  let c1 = 0, c2 = 0;
+  const ppoOv = ppo.map(r => { c1 += (r.corr_ov[0]+r.corr_ov[1]+r.corr_ov[2])*15/60; return c1; });
+  const baseOv = base.map(r => { c2 += (r.corr_ov[0]+r.corr_ov[1]+r.corr_ov[2])*15/60; return c2; });
+
+  drawMiniChart('chart-queue', '全枢纽总滞留人数 (人)', ppoQ, baseQ, t);
+  drawMiniChart('chart-overflow', '累计分区安全超容 (人·小时)', ppoOv, baseOv, t);
+}
+
+function drawMiniChart(elId, title, s1, s2, curT) {
+  const W = 520, H = 165, padL = 48, padR = 16, padT = 24, padB = 24;
+  const maxY = Math.max(...s1, ...s2, 10) * 1.15;
+  const sx = i => padL + (i / 15) * (W - padL - padR);
+  const sy = v => H - padB - (v / maxY) * (H - padT - padB);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+  svg += `<text x="${padL}" y="14" fill="var(--muted-foreground)" font-size="11" font-weight="bold">${title}</text>`;
+  for (let g = 0; g <= 3; g++) {
+    const v = maxY * g / 3, y = sy(v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+    svg += `<text x="${padL-6}" y="${y+3}" text-anchor="end" fill="var(--muted-foreground)" font-size="10">${Math.round(v)}</text>`;
+  }
+  // Full faded background curves
+  const full1 = s1.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  const full2 = s2.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--warning)" stroke-width="1.5" opacity="0.25" points="${full2}" />`;
+  svg += `<polyline fill="none" stroke="var(--success)" stroke-width="1.5" opacity="0.25" points="${full1}" />`;
+
+  // Active curves up to curT
+  const act1 = s1.slice(0, curT+1).map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  const act2 = s2.slice(0, curT+1).map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--warning)" stroke-width="2.4" points="${act2}" />`;
+  svg += `<polyline fill="none" stroke="var(--success)" stroke-width="2.8" points="${act1}" />`;
+
+  // Playhead line & dots
+  const px = sx(curT);
+  svg += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H-padB}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="4,2" />`;
+  svg += `<circle cx="${px}" cy="${sy(s2[curT])}" r="4.5" fill="var(--warning)" stroke="var(--background)" stroke-width="1.5" />`;
+  svg += `<circle cx="${px}" cy="${sy(s1[curT])}" r="5" fill="var(--success)" stroke="var(--background)" stroke-width="1.5" />`;
+
+  for (let i = 0; i <= 15; i += 3) {
+    svg += `<text x="${sx(i)}" y="${H-6}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">${formatClock(i)}</text>`;
+  }
+  svg += `</svg>`;
+  document.getElementById(elId).innerHTML = svg;
+}
+
+function renderFrame() {
+  const baseKey = document.getElementById('baseline-select').value;
+  const ppoRun = REPLAY.runs.ppo;
+  const baseRun = REPLAY.runs[baseKey];
+  const tel = REPLAY.ppo_telemetry[curT];
+
+  document.getElementById('time-slider').value = curT;
+  document.getElementById('clock-badge').textContent = `${formatClock(curT)} (时段 t=${curT} / 15)`;
+
+  const ev = eventTag(curT);
+  const evEl = document.getElementById('event-banner');
+  evEl.textContent = ev.text;
+  evEl.className = `px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--content)] border ${ev.cls}`;
+
+  // PPO Telemetry
+  document.getElementById('tel-reserve').textContent = `${(tel.reserve_ratio * 100).toFixed(1)}%`;
+  const bgEl = document.getElementById('tel-bayguard');
+  bgEl.textContent = tel.bay_guard_active ? "已启用 (≤11辆防拥堵)" : "未触发 (常态)";
+  bgEl.className = `text-base font-extrabold mt-0.5 ${tel.bay_guard_active ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}`;
+  document.getElementById('tel-w0').textContent = tel.weights[0].toFixed(2);
+  document.getElementById('tel-w1').textContent = tel.weights[1].toFixed(2);
+  document.getElementById('tel-w2').textContent = tel.weights[2].toFixed(2);
+  const rkEl = document.getElementById('ppo-risk-pill');
+  rkEl.textContent = `情景风险信号: ${tel.risk_signal.toFixed(2)}`;
+  rkEl.className = `text-xs font-mono px-2 py-0.5 rounded border bg-[var(--content)] ${tel.risk_signal >= 0.9 ? 'text-[var(--error)] border-[var(--error)] font-bold' : 'text-[var(--muted-foreground)] border-[var(--border)]'}`;
+
+  // Summary headers & congestion badges
+  document.getElementById('ppo-summary-line').textContent =
+    `全周期：等待 ${ppoRun.mean_wait}分 · 超容 ${ppoRun.overflow_ph}人时 · 期末滞留 ${ppoRun.remaining}人 · 拥堵 ${ppoRun.congested}次`;
+  document.getElementById('base-title').textContent = `对比基线：${baseRun.policy}`;
+  document.getElementById('base-summary-line').textContent =
+    `全周期：等待 ${baseRun.mean_wait}分 · 超容 ${baseRun.overflow_ph}人时 · 期末滞留 ${baseRun.remaining}人 · 拥堵 ${baseRun.congested}次`;
+
+  const ppoRec = ppoRun.records[curT];
+  const baseRec = baseRun.records[curT];
+  const ppoBadge = document.getElementById('ppo-bay-badge');
+  ppoBadge.textContent = ppoRec.congested ? "⚠ 泊位拥堵 (+1周转)" : "✅ 泊位通畅 (0拥堵)";
+  ppoBadge.className = `px-2.5 py-1 rounded-md text-xs font-bold border ${ppoRec.congested ? 'text-[var(--error)] border-[var(--error)] pulse-alert' : 'text-[var(--success)] border-[var(--success)] bg-[var(--content)]'}`;
+
+  const baseBadge = document.getElementById('base-bay-badge');
+  baseBadge.textContent = baseRec.congested ? "⚠ 泊位拥堵 (+1周转 & -10%载客)" : "泊位正常";
+  baseBadge.className = `px-2.5 py-1 rounded-md text-xs font-bold border ${baseRec.congested ? 'text-[var(--error)] border-[var(--error)] pulse-alert bg-[var(--content)]' : 'text-[var(--muted-foreground)] border-[var(--border)] bg-[var(--content)]'}`;
+
+  document.getElementById('svg-ppo').innerHTML = renderHubSvg(ppoRun, curT);
+  document.getElementById('svg-base').innerHTML = renderHubSvg(baseRun, curT);
+  renderTimelineCharts(baseKey, curT);
+}
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('btn-play').textContent = playing ? "⏸ 暂停" : "▶ 播放推演";
+  if (playing) {
+    if (curT >= 15) curT = 0;
+    timer = setInterval(() => {
+      if (curT < 15) { curT++; renderFrame(); }
+      else { togglePlay(); }
+    }, speedMs);
+  } else {
+    clearInterval(timer);
+  }
+}
+function stepFrame(d) {
+  if (playing) togglePlay();
+  curT = Math.max(0, Math.min(15, curT + d));
+  renderFrame();
+}
+function resetPlay() {
+  if (playing) togglePlay();
+  curT = 0;
+  renderFrame();
+}
+function onScrub(val) {
+  if (playing) togglePlay();
+  curT = parseInt(val, 10);
+  renderFrame();
+}
+function updateSpeed() {
+  speedMs = parseInt(document.getElementById('speed-select').value, 10);
+  if (playing) { togglePlay(); togglePlay(); }
+}
+
+renderFrame();
+// Auto-start playback smoothly after 500ms so user sees dynamic motion right away
+setTimeout(() => { if (!playing) togglePlay(); }, 500);
+</script>
+</body>
+</html>
