@@ -1,0 +1,403 @@
+{
+  "benchmark_scenarios": 60,
+  "elapsed_seconds": 116.08,
+  "overall": {
+    "固定预案": {
+      "n": 60,
+      "mean_wait_minutes": 29.093120741648757,
+      "remaining_people": 955.6867477083334,
+      "total_post_overflow_person_hours": 792.3074583333333,
+      "corridor_post_overflow_person_hours": 792.3074583333333,
+      "hub_post_overflow_person_hours": 0.0,
+      "resource_cost": 54801.0,
+      "congested_periods": 2.6333333333333333,
+      "bus_dispatches": 119.38333333333334,
+      "taxi_dispatches": 407.43333333333334
+    },
+    "贪心规则": {
+      "n": 60,
+      "mean_wait_minutes": 16.217383191703735,
+      "remaining_people": 32.4,
+      "total_post_overflow_person_hours": 47.09041666666667,
+      "corridor_post_overflow_person_hours": 47.09041666666667,
+      "hub_post_overflow_person_hours": 0.0,
+      "resource_cost": 46279.083333333336,
+      "congested_periods": 2.2,
+      "bus_dispatches": 84.1,
+      "taxi_dispatches": 341.25
+    },
+    "仅固定指标+滚动MILP": {
+      "n": 60,
+      "mean_wait_minutes": 15.997729707938008,
+      "remaining_people": 34.394999999999996,
+      "total_post_overflow_person_hours": 62.09291666666666,
+      "corridor_post_overflow_person_hours": 62.09291666666666,
+      "hub_post_overflow_person_hours": 0.0,
+      "resource_cost": 43113.5,
+      "congested_periods": 1.6333333333333333,
+      "bus_dispatches": 79.43333333333334,
+      "taxi_dispatches": 369.8333333333333
+    },
+    "情景补全+滚动MILP": {
+      "n": 60,
+      "mean_wait_minutes": 14.679603627074165,
+      "remaining_people": 22.213333333333335,
+      "total_post_overflow_person_hours": 25.958333333333332,
+      "corridor_post_overflow_person_hours": 25.958333333333332,
+      "hub_post_overflow_person_hours": 0.0,
+      "resource_cost": 46403.833333333336,
+      "congested_periods": 1.75,
+      "bus_dispatches": 80.98333333333333,
+      "taxi_dispatches": 376.6333333333333
+    },
+    "全知MILP(上界)": {
+      "n": 60,
+      "mean_wait_minutes": 14.676115812168785,
+      "remaining_people": 16.63,
+      "total_post_overflow_person_hours": 25.958333333333332,
+      "corridor_post_overflow_person_hours": 25.958333333333332,
+      "hub_post_overflow_person_hours": 0.0,
+      "resource_cost": 46232.083333333336,
+      "congested_periods": 1.7666666666666666,
+      "bus_dispatches": 81.05,
+      "taxi_dispatches": 373.1166666666667
+    }
+  },
+  "by_profile": {
+    "double_surge_metro_cutoff": {
+      "固定预案": {
+        "n": 12,
+        "mean_wait_minutes": 21.858857762616186,
+        "remaining_people": 309.8566666666666,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 64853.75,
+        "congested_periods": 2.25,
+        "bus_dispatches": 106.41666666666667,
+        "taxi_dispatches": 655.4166666666666
+      },
+      "贪心规则": {
+        "n": 12,
+        "mean_wait_minutes": 17.135969040163534,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 54451.25,
+        "congested_periods": 3.3333333333333335,
+        "bus_dispatches": 104.16666666666667,
+        "taxi_dispatches": 448.0833333333333
+      },
+      "仅固定指标+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 17.154076611071872,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 49277.916666666664,
+        "congested_periods": 2.1666666666666665,
+        "bus_dispatches": 98.08333333333333,
+        "taxi_dispatches": 500.9166666666667
+      },
+      "情景补全+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 15.79616483448479,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 52836.666666666664,
+        "congested_periods": 2.75,
+        "bus_dispatches": 100.66666666666667,
+        "taxi_dispatches": 499.1666666666667
+      },
+      "全知MILP(上界)": {
+        "n": 12,
+        "mean_wait_minutes": 15.906460622641978,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 52584.583333333336,
+        "congested_periods": 2.8333333333333335,
+        "bus_dispatches": 100.75,
+        "taxi_dispatches": 494.0833333333333
+      }
+    },
+    "snow_road_congestion": {
+      "固定预案": {
+        "n": 12,
+        "mean_wait_minutes": 19.818999135703677,
+        "remaining_people": 345.89778020833336,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 37992.916666666664,
+        "congested_periods": 1.0833333333333333,
+        "bus_dispatches": 87.33333333333333,
+        "taxi_dispatches": 260.5833333333333
+      },
+      "贪心规则": {
+        "n": 12,
+        "mean_wait_minutes": 14.00834017940475,
+        "remaining_people": 0.08333333333333333,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 24673.75,
+        "congested_periods": 1.1666666666666667,
+        "bus_dispatches": 54.666666666666664,
+        "taxi_dispatches": 149.58333333333334
+      },
+      "仅固定指标+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 13.957578633633235,
+        "remaining_people": 4.166666666666667,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 23490.0,
+        "congested_periods": 0.8333333333333334,
+        "bus_dispatches": 51.5,
+        "taxi_dispatches": 178.33333333333334
+      },
+      "情景补全+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 13.276020483529251,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 25290.416666666668,
+        "congested_periods": 0.8333333333333334,
+        "bus_dispatches": 52.916666666666664,
+        "taxi_dispatches": 186.25
+      },
+      "全知MILP(上界)": {
+        "n": 12,
+        "mean_wait_minutes": 13.254764475609994,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 25298.75,
+        "congested_periods": 0.8333333333333334,
+        "bus_dispatches": 52.75,
+        "taxi_dispatches": 185.58333333333334
+      }
+    },
+    "od_far_suburb_surge": {
+      "固定预案": {
+        "n": 12,
+        "mean_wait_minutes": 46.500362243266984,
+        "remaining_people": 2022.208333333333,
+        "total_post_overflow_person_hours": 2029.8354166666668,
+        "corridor_post_overflow_person_hours": 2029.8354166666668,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 66045.41666666667,
+        "congested_periods": 5.916666666666667,
+        "bus_dispatches": 171.66666666666666,
+        "taxi_dispatches": 346.5833333333333
+      },
+      "贪心规则": {
+        "n": 12,
+        "mean_wait_minutes": 15.60942531614473,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 83.97916666666667,
+        "corridor_post_overflow_person_hours": 83.97916666666667,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 61053.333333333336,
+        "congested_periods": 2.75,
+        "bus_dispatches": 97.91666666666667,
+        "taxi_dispatches": 426.6666666666667
+      },
+      "仅固定指标+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 15.456727768597439,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 56.104166666666664,
+        "corridor_post_overflow_person_hours": 56.104166666666664,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 57191.666666666664,
+        "congested_periods": 2.1666666666666665,
+        "bus_dispatches": 91.83333333333333,
+        "taxi_dispatches": 442.1666666666667
+      },
+      "情景补全+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 14.548610236728997,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 51.541666666666664,
+        "corridor_post_overflow_person_hours": 51.541666666666664,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 60051.666666666664,
+        "congested_periods": 2.0,
+        "bus_dispatches": 92.83333333333333,
+        "taxi_dispatches": 440.6666666666667
+      },
+      "全知MILP(上界)": {
+        "n": 12,
+        "mean_wait_minutes": 14.505401056072524,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 51.541666666666664,
+        "corridor_post_overflow_person_hours": 51.541666666666664,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 59704.166666666664,
+        "congested_periods": 2.0,
+        "bus_dispatches": 92.75,
+        "taxi_dispatches": 439.3333333333333
+      }
+    },
+    "holding_zone_closure": {
+      "固定预案": {
+        "n": 12,
+        "mean_wait_minutes": 19.265589774188502,
+        "remaining_people": 471.05429166666664,
+        "total_post_overflow_person_hours": 35.78104166666668,
+        "corridor_post_overflow_person_hours": 35.78104166666668,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 47777.5,
+        "congested_periods": 1.0833333333333333,
+        "bus_dispatches": 97.25,
+        "taxi_dispatches": 381.3333333333333
+      },
+      "贪心规则": {
+        "n": 12,
+        "mean_wait_minutes": 14.657633798076631,
+        "remaining_people": 153.76666666666665,
+        "total_post_overflow_person_hours": 15.491666666666672,
+        "corridor_post_overflow_person_hours": 15.491666666666672,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 32085.833333333332,
+        "congested_periods": 1.1666666666666667,
+        "bus_dispatches": 66.83333333333333,
+        "taxi_dispatches": 233.83333333333334
+      },
+      "仅固定指标+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 14.805550975147321,
+        "remaining_people": 158.04999999999995,
+        "total_post_overflow_person_hours": 80.8875,
+        "corridor_post_overflow_person_hours": 80.8875,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 29576.25,
+        "congested_periods": 0.9166666666666666,
+        "bus_dispatches": 64.83333333333333,
+        "taxi_dispatches": 246.08333333333334
+      },
+      "情景补全+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 14.044261097611342,
+        "remaining_people": 111.06666666666668,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 31325.0,
+        "congested_periods": 1.0,
+        "bus_dispatches": 66.08333333333333,
+        "taxi_dispatches": 249.83333333333334
+      },
+      "全知MILP(上界)": {
+        "n": 12,
+        "mean_wait_minutes": 13.96585572565302,
+        "remaining_people": 83.14999999999999,
+        "total_post_overflow_person_hours": 0.0,
+        "corridor_post_overflow_person_hours": 0.0,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 31299.583333333332,
+        "congested_periods": 0.8333333333333334,
+        "bus_dispatches": 66.5,
+        "taxi_dispatches": 244.75
+      }
+    },
+    "mixed_compound_disruption": {
+      "固定预案": {
+        "n": 12,
+        "mean_wait_minutes": 38.02179479246844,
+        "remaining_people": 1629.4166666666667,
+        "total_post_overflow_person_hours": 1895.9208333333336,
+        "corridor_post_overflow_person_hours": 1895.9208333333336,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 57335.416666666664,
+        "congested_periods": 2.8333333333333335,
+        "bus_dispatches": 134.25,
+        "taxi_dispatches": 393.25
+      },
+      "贪心规则": {
+        "n": 12,
+        "mean_wait_minutes": 19.67554762472901,
+        "remaining_people": 8.149999999999997,
+        "total_post_overflow_person_hours": 135.98125000000002,
+        "corridor_post_overflow_person_hours": 135.98125000000002,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 59131.25,
+        "congested_periods": 2.5833333333333335,
+        "bus_dispatches": 96.91666666666667,
+        "taxi_dispatches": 448.0833333333333
+      },
+      "仅固定指标+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 18.614714551240176,
+        "remaining_people": 9.758333333333331,
+        "total_post_overflow_person_hours": 173.4729166666667,
+        "corridor_post_overflow_person_hours": 173.4729166666667,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 56031.666666666664,
+        "congested_periods": 2.0833333333333335,
+        "bus_dispatches": 90.91666666666667,
+        "taxi_dispatches": 481.6666666666667
+      },
+      "情景补全+滚动MILP": {
+        "n": 12,
+        "mean_wait_minutes": 15.73296148301646,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 78.25,
+        "corridor_post_overflow_person_hours": 78.25,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 62515.416666666664,
+        "congested_periods": 2.1666666666666665,
+        "bus_dispatches": 92.41666666666667,
+        "taxi_dispatches": 507.25
+      },
+      "全知MILP(上界)": {
+        "n": 12,
+        "mean_wait_minutes": 15.748097180866425,
+        "remaining_people": 0.0,
+        "total_post_overflow_person_hours": 78.25,
+        "corridor_post_overflow_person_hours": 78.25,
+        "hub_post_overflow_person_hours": 0.0,
+        "resource_cost": 62273.333333333336,
+        "congested_periods": 2.3333333333333335,
+        "bus_dispatches": 92.5,
+        "taxi_dispatches": 501.8333333333333
+      }
+    }
+  },
+  "relative_gains": {
+    "informed_vs_fixed": {
+      "wait_reduction_pct": 49.54269857320831,
+      "overflow_reduction_pct": 96.72370453410369,
+      "backlog_reduction_pct": 97.6756679543167,
+      "cost_reduction_pct": 15.32301721988041
+    },
+    "informed_vs_greedy": {
+      "wait_reduction_pct": 9.482291603100593,
+      "overflow_reduction_pct": 44.87554969606343,
+      "backlog_reduction_pct": 31.44032921810699,
+      "cost_reduction_pct": -0.26956022249072203
+    },
+    "informed_vs_blind_mpc": {
+      "wait_reduction_pct": 8.239457128781181,
+      "overflow_reduction_pct": 58.19437268072713,
+      "backlog_reduction_pct": 35.416969520763665,
+      "cost_reduction_pct": -7.631793599066036
+    },
+    "oracle_gap_vs_informed": {
+      "wait_gap_pct": 0.0237595986512033,
+      "overflow_gap_pct": 0.0,
+      "backlog_gap_pct": 25.135054021608656
+    }
+  }
+}

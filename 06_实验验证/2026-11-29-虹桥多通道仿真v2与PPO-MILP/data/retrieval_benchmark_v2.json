@@ -1,0 +1,132 @@
+{
+  "version": "2026-11-29-v2",
+  "status": "18条扩充版检索与缺失指标发现评测基准（用于对比BM25/语义向量/RRF/结构化CBR重排；论文最终发表前建议由2名成员独立复核标注一致性）",
+  "queries": [
+    {
+      "id": "Q01",
+      "text": "上海虹桥降雪导致列车集中晚点，夜间大量旅客到达，需要地铁、公交和出租车协同接续",
+      "structure": {"event_type": "rail_delay", "causes": ["snow"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E01": 3, "SC-E06": 3, "SC-E09": 2, "RF-P03": 2, "SC-E02": 1},
+      "expected_indicators": ["arrivalWave", "metroExtension", "busCycle", "roadCondition"]
+    },
+    {
+      "id": "Q02",
+      "text": "台风期间部分轨道交通停运，航空旅客需要在虹桥等待或转乘其他交通方式，并核查安全候车容量",
+      "structure": {"event_type": "mode_restriction", "causes": ["typhoon"], "period": "cross_day", "modes": ["air", "metro", "road"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E03": 3, "SC-E12": 3, "RF-P04": 2, "SC-E11": 1},
+      "expected_indicators": ["roadCondition", "holdingCapacity", "transferAvailability", "specialGroups"]
+    },
+    {
+      "id": "Q03",
+      "text": "大雾造成航班备降，旅客携带行李需要通过巴士进行跨机场转场并确认下游接收服务",
+      "structure": {"event_type": "air_disruption", "causes": ["fog"], "period": "cross_day", "modes": ["air", "bus"], "scale": "medium", "cross_mode": true},
+      "relevance": {"SC-E04": 3, "RF-D03": 3, "SC-E17": 2, "SC-E10": 1},
+      "expected_indicators": ["luggageShare", "busCycle", "direction", "transferAvailability"]
+    },
+    {
+      "id": "Q04",
+      "text": "夜间强暴雨导致虹桥周边高架匝道和下立交积水，高铁晚点后接驳公交绕行且出租车进场缓慢",
+      "structure": {"event_type": "rail_delay", "causes": ["rainstorm"], "period": "night", "modes": ["rail", "bus", "taxi", "road"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E05": 3, "SC-E12": 2, "SC-E16": 2, "RF-P04": 2, "SC-E01": 1},
+      "expected_indicators": ["roadCondition", "busCycle", "taxiRate", "holdingCapacity"]
+    },
+    {
+      "id": "Q05",
+      "text": "晚间地铁2号线信号故障限流，中心城区方向大客流滞留站厅，需要紧急调配地面公交接驳",
+      "structure": {"event_type": "mode_restriction", "causes": ["metro_fault"], "period": "evening", "modes": ["metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E07": 3, "SC-E14": 2, "SC-E11": 1, "SC-G01": 1},
+      "expected_indicators": ["transferAvailability", "holdingCapacity", "busCycle", "direction"]
+    },
+    {
+      "id": "Q06",
+      "text": "进博会散场客流与虹桥晚高峰高铁客流叠加，周边道路拥堵且上客区排队过长",
+      "structure": {"event_type": "passenger_peak", "causes": ["exhibition"], "period": "evening", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E08": 3, "RF-D02": 3, "SC-G01": 2, "SC-G02": 1},
+      "expected_indicators": ["roadCondition", "holdingCapacity", "arrivalWave", "direction"]
+    },
+    {
+      "id": "Q07",
+      "text": "高铁接触网设备故障导致凌晨出现双波集中晚点列车到达，需要核查地铁延运和驾驶员到位时间",
+      "structure": {"event_type": "rail_delay", "causes": ["equipment"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E09": 3, "RF-D01": 2, "SC-E19": 2, "SC-E01": 1},
+      "expected_indicators": ["arrivalWave", "metroExtension", "driverArrival", "direction"]
+    },
+    {
+      "id": "Q08",
+      "text": "春运返程遇到雨雪寒潮，大量携带大件行李与老人儿童的旅客零点后集中抵达虹桥",
+      "structure": {"event_type": "rail_delay", "causes": ["snow", "holiday_peak"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E06": 3, "SC-E15": 3, "SC-E01": 2, "RF-P03": 2},
+      "expected_indicators": ["luggageShare", "specialGroups", "arrivalWave", "metroExtension"]
+    },
+    {
+      "id": "Q09",
+      "text": "夜间强雷暴造成虹桥机场多架次延误补班集中落地，航站楼旅客行李多且出租车排队严重",
+      "structure": {"event_type": "air_disruption", "causes": ["rainstorm"], "period": "night", "modes": ["air", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E10": 3, "SC-E16": 2, "SC-E04": 1, "SC-E05": 1},
+      "expected_indicators": ["luggageShare", "taxiRate", "holdingCapacity", "arrivalWave"]
+    },
+    {
+      "id": "Q10",
+      "text": "枢纽南侧候车厅因临时安全管控封闭，可用候车容量骤降，需防止特定方向候车区爆仓",
+      "structure": {"event_type": "mode_restriction", "causes": ["zone_closure"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "medium", "cross_mode": true},
+      "relevance": {"SC-E11": 3, "RF-P04": 2, "SC-E07": 1, "RF-D01": 1},
+      "expected_indicators": ["holdingCapacity", "direction", "specialGroups"]
+    },
+    {
+      "id": "Q11",
+      "text": "凌晨一点后出租车蓄车场空槽且网约车运力不足，远郊浦东嘉定方向旅客缺乏接续运力",
+      "structure": {"event_type": "rail_delay", "causes": ["taxi_shortage"], "period": "night", "modes": ["rail", "bus", "taxi"], "scale": "medium", "cross_mode": true},
+      "relevance": {"SC-E13": 3, "SC-E02": 2, "SC-E18": 2, "RF-P01": 1},
+      "expected_indicators": ["taxiRate", "driverArrival", "direction", "busCycle"]
+    },
+    {
+      "id": "Q12",
+      "text": "地震波及京沪线后线路恢复，凌晨多趟临客密集抵沪，急需动员出租企业并预留应急大巴",
+      "structure": {"event_type": "rail_delay", "causes": ["earthquake"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E19": 3, "SC-E02": 3, "SC-E09": 2, "SC-E01": 1},
+      "expected_indicators": ["arrivalWave", "driverArrival", "taxiRate", "holdingCapacity"]
+    },
+    {
+      "id": "Q13",
+      "text": "轨交定点加班车开行后下游支线地铁已末班停运，远郊乘客换乘受阻需要始发直达夜宵公交",
+      "structure": {"event_type": "rail_delay", "causes": ["holiday_peak"], "period": "night", "modes": ["rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E18": 3, "RF-P02": 3, "RF-P03": 2, "SC-G02": 2},
+      "expected_indicators": ["transferAvailability", "metroExtension", "direction"]
+    },
+    {
+      "id": "Q14",
+      "text": "虹桥机场和火车站同步受雷雨与铁路故障影响发生大规模滞留，两站争抢共享道路和出租车池",
+      "structure": {"event_type": "air_disruption", "causes": ["rainstorm", "equipment"], "period": "night", "modes": ["air", "rail", "metro", "bus", "taxi"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E16": 3, "SC-E10": 2, "SC-E05": 2, "SC-E09": 2},
+      "expected_indicators": ["arrivalWave", "roadCondition", "holdingCapacity", "direction"]
+    },
+    {
+      "id": "Q15",
+      "text": "地铁17号线夜间停运，青浦与虹桥周边西向客流全部涌向地面公交接驳线",
+      "structure": {"event_type": "mode_restriction", "causes": ["metro_fault"], "period": "night", "modes": ["rail", "metro", "bus"], "scale": "medium", "cross_mode": true},
+      "relevance": {"SC-E14": 3, "SC-E07": 2, "RF-P01": 1, "RF-P03": 1},
+      "expected_indicators": ["direction", "transferAvailability", "busCycle"]
+    },
+    {
+      "id": "Q16",
+      "text": "台风外围风圈叠加特大暴雨导致高架封控、地铁高架段停运，跨日滞留旅客需要安置",
+      "structure": {"event_type": "mode_restriction", "causes": ["typhoon", "rainstorm"], "period": "cross_day", "modes": ["rail", "air", "metro", "bus", "road"], "scale": "high", "cross_mode": true},
+      "relevance": {"SC-E12": 3, "RF-P04": 3, "SC-E03": 3, "SC-E05": 1},
+      "expected_indicators": ["roadCondition", "holdingCapacity", "specialGroups", "busCycle"]
+    },
+    {
+      "id": "Q17",
+      "text": "大雾低能见度引发高速封路，长途汽车停班后远郊旅客回流枢纽且地面公交周转大幅拉长",
+      "structure": {"event_type": "mode_restriction", "causes": ["fog"], "period": "cross_day", "modes": ["rail", "bus", "road"], "scale": "medium", "cross_mode": true},
+      "relevance": {"SC-E17": 3, "SC-E04": 2, "RF-D03": 2, "SC-E03": 1},
+      "expected_indicators": ["roadCondition", "direction", "holdingCapacity", "transferAvailability"]
+    },
+    {
+      "id": "Q18",
+      "text": "节假日夜间返程大客流集中爆发，公交上客区短时发车过密导致场站拥堵与泊位流控",
+      "structure": {"event_type": "passenger_peak", "causes": ["holiday_peak"], "period": "night", "modes": ["rail", "bus", "taxi", "road"], "scale": "high", "cross_mode": true},
+      "relevance": {"RF-D02": 3, "RF-P01": 2, "SC-G02": 2, "SC-E08": 2, "RF-P03": 2},
+      "expected_indicators": ["busCycle", "roadCondition", "holdingCapacity", "taxiRate"]
+    }
+  ]
+}

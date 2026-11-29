@@ -1,0 +1,465 @@
+{
+  "materials_count": 28,
+  "queries_count": 18,
+  "dense_model_used": "BAAI/bge-small-zh-v1.5",
+  "summary": {
+    "bm25_only": {
+      "ndcg_at_5": 0.8232,
+      "recall_at_5": 0.7194,
+      "mrr_at_5": 1.0,
+      "indicator_recall_at_3": 1.0
+    },
+    "dense_only": {
+      "ndcg_at_5": 0.843,
+      "recall_at_5": 0.7704,
+      "mrr_at_5": 1.0,
+      "indicator_recall_at_3": 1.0
+    },
+    "rrf_fusion": {
+      "ndcg_at_5": 0.863,
+      "recall_at_5": 0.8167,
+      "mrr_at_5": 1.0,
+      "indicator_recall_at_3": 1.0
+    },
+    "hybrid_cbr_rerank": {
+      "ndcg_at_5": 0.8693,
+      "recall_at_5": 0.8139,
+      "mrr_at_5": 1.0,
+      "indicator_recall_at_3": 1.0
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "top3_hybrid": [
+        "SC-E01",
+        "SC-E06",
+        "SC-E09"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.885,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.8491,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9502,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.885,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q02",
+      "top3_hybrid": [
+        "SC-E03",
+        "SC-E12",
+        "RF-P04"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.8189,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9285,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9677,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9967,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q03",
+      "top3_hybrid": [
+        "SC-E04",
+        "RF-D03",
+        "SC-E10"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.8928,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 1.0,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9896,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9896,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q04",
+      "top3_hybrid": [
+        "SC-E05",
+        "SC-E01",
+        "SC-E10"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.7367,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.7398,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.8003,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.7392,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q05",
+      "top3_hybrid": [
+        "SC-E07",
+        "SC-E14",
+        "SC-E09"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q06",
+      "top3_hybrid": [
+        "SC-E08",
+        "RF-D02",
+        "SC-G01"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.8553,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9677,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9677,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9677,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q07",
+      "top3_hybrid": [
+        "SC-E09",
+        "SC-E06",
+        "SC-E19"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.754,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.7853,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q08",
+      "top3_hybrid": [
+        "SC-E06",
+        "SC-E15",
+        "SC-E01"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.8035,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.8944,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.8852,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9091,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q09",
+      "top3_hybrid": [
+        "SC-E10",
+        "SC-E16",
+        "RF-D03"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q10",
+      "top3_hybrid": [
+        "SC-E11",
+        "RF-P04",
+        "SC-E12"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9491,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9446,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q11",
+      "top3_hybrid": [
+        "SC-E13",
+        "SC-E18",
+        "SC-E06"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.8216,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q12",
+      "top3_hybrid": [
+        "SC-E19",
+        "SC-E02",
+        "SC-E09"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9967,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9285,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9677,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 1.0,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q13",
+      "top3_hybrid": [
+        "SC-E18",
+        "SC-E06",
+        "SC-E09"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.6259,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.6259,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.6259,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.5836,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q14",
+      "top3_hybrid": [
+        "SC-E16",
+        "SC-E10",
+        "SC-E01"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.7611,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.7611,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.7611,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.8604,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q15",
+      "top3_hybrid": [
+        "SC-E14",
+        "SC-E07",
+        "RF-P03"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9053,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9562,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.9491,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9562,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q16",
+      "top3_hybrid": [
+        "SC-E12",
+        "RF-P04",
+        "SC-E03"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.9017,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.9719,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 1.0,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.9971,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q17",
+      "top3_hybrid": [
+        "SC-E17",
+        "SC-E12",
+        "SC-E13"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.754,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.6467,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.7661,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.7661,
+        "indicator_recall_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q18",
+      "top3_hybrid": [
+        "RF-D02",
+        "SC-E15",
+        "SC-E06"
+      ],
+      "bm25_only": {
+        "ndcg_at_5": 0.5449,
+        "indicator_recall_at_3": 1.0
+      },
+      "dense_only": {
+        "ndcg_at_5": 0.5449,
+        "indicator_recall_at_3": 1.0
+      },
+      "rrf_fusion": {
+        "ndcg_at_5": 0.5449,
+        "indicator_recall_at_3": 1.0
+      },
+      "hybrid_cbr_rerank": {
+        "ndcg_at_5": 0.6353,
+        "indicator_recall_at_3": 1.0
+      }
+    }
+  ]
+}

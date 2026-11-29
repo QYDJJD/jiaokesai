@@ -1,0 +1,154 @@
+{
+  "best_seed": 202,
+  "seed_training_records": [
+    {
+      "seed": 101,
+      "train_steps": 120000,
+      "train_seconds": 34.3,
+      "val_summary": {
+        "n": 20,
+        "mean_wait_minutes": 20.24881459875694,
+        "remaining_people": 35.69500000000001,
+        "total_post_overflow_person_hours": 32.975,
+        "congested_periods": 0.0,
+        "resource_cost": 67486.0
+      },
+      "val_composite_score": 42.6269
+    },
+    {
+      "seed": 202,
+      "train_steps": 120000,
+      "train_seconds": 36.7,
+      "val_summary": {
+        "n": 20,
+        "mean_wait_minutes": 20.068495354165442,
+        "remaining_people": 23.744999999999994,
+        "total_post_overflow_person_hours": 32.8375,
+        "congested_periods": 0.0,
+        "resource_cost": 66476.5
+      },
+      "val_composite_score": 42.008
+    },
+    {
+      "seed": 303,
+      "train_steps": 120000,
+      "train_seconds": 36.7,
+      "val_summary": {
+        "n": 20,
+        "mean_wait_minutes": 20.003121976906943,
+        "remaining_people": 41.31500000000001,
+        "total_post_overflow_person_hours": 32.8375,
+        "congested_periods": 0.0,
+        "resource_cost": 67162.0
+      },
+      "val_composite_score": 42.3968
+    }
+  ],
+  "test_scenarios": 60,
+  "elapsed_seconds": 390.1,
+  "overall": {
+    "固定预案": {
+      "n": 60,
+      "mean_wait_minutes": 35.466568687566316,
+      "remaining_people": 1518.93909721875,
+      "total_post_overflow_person_hours": 1975.3833708333332,
+      "congested_periods": 2.3333333333333335,
+      "resource_cost": 59256.0
+    },
+    "贪心规则": {
+      "n": 60,
+      "mean_wait_minutes": 22.10334697723562,
+      "remaining_people": 137.41583333333332,
+      "total_post_overflow_person_hours": 120.63854166666665,
+      "congested_periods": 2.783333333333333,
+      "resource_cost": 63533.833333333336
+    },
+    "仅固定指标+滚动MILP": {
+      "n": 60,
+      "mean_wait_minutes": 21.21144632151884,
+      "remaining_people": 112.06416666666665,
+      "total_post_overflow_person_hours": 118.49749999999999,
+      "congested_periods": 2.466666666666667,
+      "resource_cost": 61314.916666666664
+    },
+    "情景补全+滚动MILP": {
+      "n": 60,
+      "mean_wait_minutes": 19.738286614754536,
+      "remaining_people": 45.91916666666666,
+      "total_post_overflow_person_hours": 53.105000000000004,
+      "congested_periods": 2.7,
+      "resource_cost": 66303.33333333333
+    },
+    "情景补全+PPO引导滚动MILP": {
+      "n": 60,
+      "mean_wait_minutes": 18.758356436935642,
+      "remaining_people": 16.642500000000002,
+      "total_post_overflow_person_hours": 47.95520833333334,
+      "congested_periods": 0.0,
+      "resource_cost": 63895.166666666664
+    },
+    "全知MILP(上界)": {
+      "n": 60,
+      "mean_wait_minutes": 19.484938012666653,
+      "remaining_people": 41.79083333333332,
+      "total_post_overflow_person_hours": 48.12520833333333,
+      "congested_periods": 2.683333333333333,
+      "resource_cost": 67140.0
+    }
+  },
+  "pareto_frontier_20": [
+    {
+      "n": 20,
+      "mean_wait_minutes": 19.68646540480901,
+      "remaining_people": 23.5825,
+      "total_post_overflow_person_hours": 7.075,
+      "congested_periods": 2.55,
+      "resource_cost": 57115.75,
+      "cost_weight_scale": 0.1
+    },
+    {
+      "n": 20,
+      "mean_wait_minutes": 19.734245161830934,
+      "remaining_people": 23.367499999999996,
+      "total_post_overflow_person_hours": 7.15,
+      "congested_periods": 2.65,
+      "resource_cost": 57120.5,
+      "cost_weight_scale": 0.5
+    },
+    {
+      "n": 20,
+      "mean_wait_minutes": 19.798337331678702,
+      "remaining_people": 20.142500000000002,
+      "total_post_overflow_person_hours": 7.2912500000000025,
+      "congested_periods": 2.7,
+      "resource_cost": 56965.5,
+      "cost_weight_scale": 1.0
+    },
+    {
+      "n": 20,
+      "mean_wait_minutes": 19.835908205779553,
+      "remaining_people": 22.902499999999982,
+      "total_post_overflow_person_hours": 6.971875,
+      "congested_periods": 2.75,
+      "resource_cost": 55638.5,
+      "cost_weight_scale": 2.5
+    },
+    {
+      "n": 20,
+      "mean_wait_minutes": 20.04902662815227,
+      "remaining_people": 22.89499999999999,
+      "total_post_overflow_person_hours": 7.021875,
+      "congested_periods": 2.45,
+      "resource_cost": 51799.25,
+      "cost_weight_scale": 5.0
+    }
+  ],
+  "hybrid_on_pareto_subset_20": {
+    "n": 20,
+    "mean_wait_minutes": 18.71396422427934,
+    "remaining_people": 10.95,
+    "total_post_overflow_person_hours": 6.925,
+    "congested_periods": 0.0,
+    "resource_cost": 56036.75
+  }
+}
