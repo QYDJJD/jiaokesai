@@ -1,5 +1,5 @@
 {
-  "mode": "single_annotator_blind",
+  "mode": "llm_as_a_judge_gemini_blind",
   "rated_pairs": 108,
   "queries_count": 18,
   "rater_A_distribution": {
@@ -37,5 +37,6 @@
       "recall_at_5": 0.7306,
       "mrr_at_5": 0.9028
     }
-  }
+  },
+  "judge": "Gemini (zero-shot, rankings hidden)"
 }
