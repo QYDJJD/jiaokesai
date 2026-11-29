@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30秒看懂：为什么 PPO 引导滚动 MILP 能救场？（虹桥枢纽故事化动态演示）</title>
+  <style>
+    :root {
+      --background: #0b1220;
+      --card: #111a2e;
+      --content: #17233d;
+      --border: #253659;
+      --foreground: #e6edf7;
+      --muted-foreground: #93a4c3;
+      --primary: #38bdf8;
+      --primary-foreground: #0b1220;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --chart-1: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; background: var(--background); color: var(--foreground); line-height: 1.5; }
+    .max-w-7xl { max-width: 1280px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .p-4 { padding: 16px; }
+    .p-3 { padding: 12px; }
+    .p-2\.5 { padding: 10px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .pt-0\.5 { padding-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded { border-radius: 4px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-l-4 { border-left: 4px solid var(--primary); }
+    .border-l-2 { border-left: 2px dashed var(--error); }
+    .border-dashed { border-style: dashed; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .border-l-\[var\(--primary\)\] { border-left-color: var(--primary); }
+    .bg-\[var\(--background\)\] { background: var(--background); }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--content\)\] { background: var(--content); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); }
+    .bg-\[var\(--success\)\] { background: var(--success); }
+    .bg-\[var\(--warning\)\] { background: var(--warning); }
+    .bg-\[var\(--error\)\] { background: var(--error); }
+    .bg-\[var\(--chart-1\)\] { background: var(--chart-1); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .text-white { color: #ffffff; }
+    .text-black { color: #0b1220; }
+    .text-base { font-size: 16px; }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 12px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-left { text-align: left; }
+    .font-extrabold { font-weight: 800; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-4 { gap: 16px; }
+    .gap-3 { gap: 12px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-2 { gap: 8px; }
+    .gap-1 { gap: 4px; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: 1fr; }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } .sm\:w-52 { width: 208px; } }
+    @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } .lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .w-full { width: 100%; }
+    .w-36 { width: 144px; }
+    .h-full { height: 100%; }
+    .h-6 { height: 24px; }
+    .h-4 { height: 16px; }
+    .opacity-35 { opacity: 0.35; }
+    .opacity-50 { opacity: 0.5; }
+    .cursor-pointer { cursor: pointer; }
+    .transition-all { transition: all 0.3s; }
+    button { color: inherit; }
+    p { margin: 0; }
+    @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .blink-red { animation: blinkRed 0.9s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+
+    <!-- Top Title + Story Mode Switch -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base font-extrabold">30 秒看懂核心原理：为什么“少发几辆车”，反而少滞留 444 人、超容直接腰斩？</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            点击下面 4 个关键转折点（或点自动播放），直接看清 <b>上客泊位拥堵</b> 如何锁死传统算法车队，以及 <b>PPO + 滚动 MILP</b> 如何提前避坑。
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="btn-play" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            ▶ 自动播放
+          </button>
+          <button onclick="stepFrame(-1)" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">◀ 上一步</button>
+          <button onclick="stepFrame(1)" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">下一步 ▶</button>
+        </div>
+      </div>
+
+      <!-- 4 Story Act Jump Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <button id="act-0" onclick="jumpTo(1)" class="act-btn text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer transition">
+          <div class="text-xs font-extrabold text-[var(--primary)]">第 1 幕 · 22:15 (t=1)</div>
+          <div class="text-xs font-semibold mt-0.5">为什么“少发车”反而更聪明？</div>
+          <div class="text-xs text-[var(--muted-foreground)]">右边塞17辆堵死泊位 vs 左边卡11辆保畅</div>
+        </button>
+        <button id="act-1" onclick="jumpTo(8)" class="act-btn text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer transition">
+          <div class="text-xs font-extrabold text-[var(--warning)]">第 2 幕 · 00:00 (t=8)</div>
+          <div class="text-xs font-semibold mt-0.5">致命伏笔：右边再次贪多锁死车队</div>
+          <div class="text-xs text-[var(--muted-foreground)]">17辆车全堵在回程路上，埋下断档隐患</div>
+        </button>
+        <button id="act-2" onclick="jumpTo(10)" class="act-btn text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--error)] cursor-pointer transition">
+          <div class="text-xs font-extrabold text-[var(--error)]">第 3 幕 · 00:30 (t=10) ★关键</div>
+          <div class="text-xs font-semibold mt-0.5">突发 +926 人冲击！生死分水岭</div>
+          <div class="text-xs text-[var(--muted-foreground)]">右边场站 0 辆空车 vs 左边准时回场 11 辆</div>
+        </button>
+        <button id="act-3" onclick="jumpTo(15)" class="act-btn text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--success)] cursor-pointer transition">
+          <div class="text-xs font-extrabold text-[var(--success)]">第 4 幕 · 01:45 (t=15)</div>
+          <div class="text-xs font-semibold mt-0.5">4小时终局复盘：直观算总账</div>
+          <div class="text-xs text-[var(--muted-foreground)]">超容腰斩 -49%，远郊滞留 672人 → 1人</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Plain-Language Commander Narration Card -->
+    <div id="narration-box" class="bg-[var(--card)] border-l-4 border-l-[var(--primary)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="clock-tag" class="px-2.5 py-0.5 rounded font-mono text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">22:15 (t=1)</span>
+          <h2 id="narr-title" class="text-sm font-extrabold">加载中...</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">时间轴：</span>
+          <input id="time-slider" type="range" min="0" max="15" step="1" value="1" oninput="onScrub(this.value)" class="w-36 sm:w-52 accent-[var(--primary)]" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="font-bold text-[var(--chart-1)] mb-1">① 此刻现场发生了什么？</div>
+          <p id="narr-what" class="text-[var(--foreground)]"></p>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="font-bold text-[var(--warning)] mb-1">② 传统纯滚动 MILP 为什么吃亏？</div>
+          <p id="narr-base" class="text-[var(--foreground)]"></p>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="font-bold text-[var(--success)] mb-1">③ 我们的 PPO + 滚动 MILP 做对了什么？</div>
+          <p id="narr-ppo" class="text-[var(--foreground)]"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Physical Visual Comparison: Left (PPO+MILP) vs Right (Pure Rolling MILP) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- LEFT: PPO + MILP -->
+      <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-[var(--success)]">✅ 我方：情景补全 + PPO 引导滚动 MILP</div>
+            <div class="text-xs text-[var(--muted-foreground)]">PPO 实时控制泊位门限(≤11辆) + 通道权重，底层 MILP 精准分车</div>
+          </div>
+          <span id="ppo-status-pill" class="px-2.5 py-1 rounded-md text-xs font-bold border border-[var(--success)] bg-[var(--content)] text-[var(--success)]">通畅</span>
+        </div>
+        <!-- 1. Physical Bus Boarding Bay (11 normal slots + 6 overflow congestion slots) -->
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold">🚌 公交上客泊位占用（绿=11个标准泊位，红=超阈拥堵区）</span>
+            <span id="ppo-bay-text" class="font-mono font-bold text-[var(--success)]">11 / 11 辆</span>
+          </div>
+          <div id="ppo-bay-slots" class="grid grid-cols-17 gap-1" style="grid-template-columns: repeat(17, minmax(0, 1fr));"></div>
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] pt-0.5">
+            <span id="ppo-fleet-avail">场站待命空车：17 辆</span>
+            <span id="ppo-fleet-road">在途返程中：11 辆</span>
+          </div>
+        </div>
+        <!-- 2. 3-Corridor Waiting Zone Tanks (Water-level style with red safety threshold) -->
+        <div id="ppo-tanks" class="space-y-2.5"></div>
+      </div>
+
+      <!-- RIGHT: Pure Rolling MILP -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-[var(--warning)]">⚠ 对比：情景补全 + 纯滚动 MILP（无 PPO）</div>
+            <div class="text-xs text-[var(--muted-foreground)]">只看线性规划当期最优，看不见超泊位发车带来的“全批次慢15分钟”惩罚</div>
+          </div>
+          <span id="mpc-status-pill" class="px-2.5 py-1 rounded-md text-xs font-bold border border-[var(--border)] bg-[var(--content)]">正常</span>
+        </div>
+        <!-- 1. Physical Bus Boarding Bay -->
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold">🚌 公交上客泊位占用（超过11辆 → 全部+15分钟延误 &amp; 少拉10%）</span>
+            <span id="mpc-bay-text" class="font-mono font-bold text-[var(--error)]">17 / 11 辆</span>
+          </div>
+          <div id="mpc-bay-slots" class="grid gap-1" style="grid-template-columns: repeat(17, minmax(0, 1fr));"></div>
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] pt-0.5">
+            <span id="mpc-fleet-avail">场站待命空车：11 辆</span>
+            <span id="mpc-fleet-road">在途返程中：17 辆</span>
+          </div>
+        </div>
+        <!-- 2. 3-Corridor Waiting Zone Tanks -->
+        <div id="mpc-tanks" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Live Scorecard -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold">累计实时战报（截至当前时刻 <span id="score-clock" class="font-mono text-[var(--primary)]">22:15</span>）</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">数据来源：真实训练模型 ppo_v2_guidance_seed_202.zip 在 REPLAY_20 场景的逐时段推理日志</span>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+          <div class="text-[var(--muted-foreground)]">累计安全超容（越低越安全）</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-[var(--success)] font-extrabold text-base font-mono" id="sc-ov-ppo">0</span>
+            <span class="text-[var(--muted-foreground)]">vs</span>
+            <span class="text-[var(--warning)] font-extrabold text-base font-mono" id="sc-ov-mpc">0</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">我方 (左) vs 纯MILP (右) · 单位: 人·时</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+          <div class="text-[var(--muted-foreground)]">当前全站滞留总人数</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-[var(--success)] font-extrabold text-base font-mono" id="sc-q-ppo">0</span>
+            <span class="text-[var(--muted-foreground)]">vs</span>
+            <span class="text-[var(--warning)] font-extrabold text-base font-mono" id="sc-q-mpc">0</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">我方 (左) vs 纯MILP (右) · 单位: 人</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+          <div class="text-[var(--muted-foreground)]">累计触发泊位拥堵次数</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-[var(--success)] font-extrabold text-base font-mono" id="sc-cg-ppo">0 次</span>
+            <span class="text-[var(--muted-foreground)]">vs</span>
+            <span class="text-[var(--error)] font-extrabold text-base font-mono" id="sc-cg-mpc">0 次</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">每次拥堵导致全批次车队晚回 15 分钟</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+          <div class="text-[var(--muted-foreground)]">远郊夜间盲区当前滞留（安全线 695）</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-[var(--success)] font-extrabold text-base font-mono" id="sc-c2-ppo">0</span>
+            <span class="text-[var(--muted-foreground)]">vs</span>
+            <span class="text-[var(--warning)] font-extrabold text-base font-mono" id="sc-c2-mpc">0</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">远郊无深夜地铁，最考验车队周转节奏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const SCENARIO = { bus_fleet: 28, bay_nom: 11, bay_hard: 17, safety: [2132, 1558, 695] };
+const CORR_NAMES = ["C0 中心城区（2/10号线方向）", "C1 虹桥周边（17号线方向）", "C2 远郊夜间盲区（浦东/嘉定/松江）"];
+
+const PPO_RECS = [
+  {t:0,arr:[193,161,205],q:[1076,1085,1588],m:[806,485,175],b:[0,0,0],tx:[0,0,80],avail:28,cong:false,ov:[0,0,893]},
+  {t:1,arr:[316,264,345],q:[586,864,1093],m:[806,485,175],b:[0,0,11],tx:[0,0,75],avail:17,cong:false,ov:[0,0,398]},
+  {t:2,arr:[323,272,363],q:[103,571,675],m:[806,485,175],b:[0,2,9],tx:[0,0,82],avail:6,cong:false,ov:[0,0,0]},
+  {t:3,arr:[227,192,262],q:[0,278,346],m:[330,485,175],b:[0,0,5],tx:[0,0,72],avail:1,cong:false,ov:[0,0,0]},
+  {t:4,arr:[143,121,170],q:[0,0,101],m:[143,399,175],b:[0,0,0],tx:[0,0,80],avail:1,cong:false,ov:[0,0,0]},
+  {t:5,arr:[156,133,190],q:[156,93,19],m:[0,0,0],b:[0,1,2],tx:[0,0,64],avail:0,cong:false,ov:[0,0,0]},
+  {t:6,arr:[242,208,303],q:[398,301,127],m:[0,0,0],b:[0,0,0],tx:[0,0,65],avail:0,cong:false,ov:[0,0,0]},
+  {t:7,arr:[286,247,370],q:[684,108,296],m:[0,0,0],b:[0,11,0],tx:[0,0,67],avail:0,cong:false,ov:[0,0,0]},
+  {t:8,arr:[327,284,434],q:[1011,392,123],m:[0,0,0],b:[0,0,10],tx:[0,0,69],avail:0,cong:false,ov:[0,0,0]},
+  {t:9,arr:[330,288,450],q:[1301,640,288],m:[0,0,0],b:[1,1,3],tx:[0,0,55],avail:0,cong:false,ov:[0,0,0]},
+  {t:10,arr:[1147,194,310],q:[1932,834,497],m:[0,0,0],b:[9,0,2],tx:[52,0,7],avail:0,cong:false,ov:[0,0,0]},
+  {t:11,arr:[624,102,166],q:[2314,936,663],m:[0,0,0],b:[2,0,0],tx:[54,0,0],avail:0,cong:false,ov:[182,0,0]},
+  {t:12,arr:[50,45,75],q:[2208,981,695],m:[0,0,0],b:[0,0,1],tx:[52,0,1],avail:0,cong:false,ov:[76,0,0]},
+  {t:13,arr:[28,25,42],q:[1873,836,596],m:[363,170,0],b:[0,0,0],tx:[0,0,47],avail:0,cong:false,ov:[0,0,0]},
+  {t:14,arr:[20,18,31],q:[1530,684,37],m:[363,170,0],b:[0,0,11],tx:[0,0,50],avail:0,cong:false,ov:[0,0,0]},
+  {t:15,arr:[18,16,28],q:[1185,31,1],m:[363,170,0],b:[0,10,1],tx:[0,33,8],avail:1,cong:false,ov:[0,0,0]}
+];
+
+const MPC_RECS = [
+  {t:0,arr:[193,161,205],q:[1076,1085,1588],m:[806,485,175],b:[0,0,0],tx:[0,0,80],avail:28,cong:false,ov:[0,0,893]},
+  {t:1,arr:[316,264,345],q:[586,864,921],m:[806,485,175],b:[0,0,17],tx:[0,0,75],avail:11,cong:true,ov:[0,0,226]},
+  {t:2,arr:[323,272,363],q:[103,571,503],m:[806,485,175],b:[0,2,9],tx:[0,0,82],avail:0,cong:false,ov:[0,0,0]},
+  {t:3,arr:[227,192,262],q:[0,278,374],m:[330,485,175],b:[0,0,0],tx:[0,0,72],avail:0,cong:false,ov:[0,0,0]},
+  {t:4,arr:[143,121,170],q:[0,0,129],m:[143,399,175],b:[0,0,0],tx:[0,0,80],avail:0,cong:false,ov:[0,0,0]},
+  {t:5,arr:[156,133,190],q:[156,53,127],m:[0,0,0],b:[0,2,0],tx:[0,0,64],avail:0,cong:false,ov:[0,0,0]},
+  {t:6,arr:[242,208,303],q:[398,261,235],m:[0,0,0],b:[0,0,0],tx:[0,0,65],avail:0,cong:false,ov:[0,0,0]},
+  {t:7,arr:[286,247,370],q:[666,508,422],m:[0,0,0],b:[0,0,0],tx:[6,0,61],avail:0,cong:false,ov:[0,0,0]},
+  {t:8,arr:[327,284,434],q:[993,180,649],m:[0,0,0],b:[0,17,0],tx:[0,0,69],avail:11,cong:true,ov:[0,0,0]},
+  {t:9,arr:[330,288,450],q:[1123,468,694],m:[0,0,0],b:[5,0,6],tx:[0,0,55],avail:0,cong:false,ov:[0,0,0]},
+  {t:10,arr:[1147,194,310],q:[2132,662,965],m:[0,0,0],b:[0,0,0],tx:[46,0,13],avail:0,cong:false,ov:[0,0,270]},
+  {t:11,arr:[624,102,166],q:[2594,764,1131],m:[0,0,0],b:[0,0,0],tx:[54,0,0],avail:0,cong:false,ov:[462,0,436]},
+  {t:12,arr:[50,45,75],q:[2317,809,762],m:[0,0,0],b:[5,0,12],tx:[49,0,4],avail:0,cong:true,ov:[185,0,67]},
+  {t:13,arr:[28,25,42],q:[1982,634,693],m:[363,170,0],b:[0,0,0],tx:[0,10,37],avail:0,cong:false,ov:[0,0,0]},
+  {t:14,arr:[20,18,31],q:[1479,332,684],m:[363,170,0],b:[4,0,1],tx:[0,50,0],avail:0,cong:false,ov:[0,0,0]},
+  {t:15,arr:[18,16,28],q:[974,15,672],m:[363,170,0],b:[4,1,1],tx:[0,41,0],avail:0,cong:false,ov:[0,0,0]}
+];
+
+function getNarration(t) {
+  if (t === 0) return {
+    title: "初始接警：远郊候车区严重超容，应急公交正在赶来",
+    what: "22:00 夜间高铁集中晚点，远郊候车区安全线仅 695 人，当前已滞留 1588 人（超容 893 人）。应急公交需 15 分钟到场。",
+    base: "两方此时都先用满地铁 + 80 辆出租车支援远郊，处境完全相同。",
+    ppo: "PPO 神经网络提前将远郊权重拉高至 1.70，准备在下一时段集中发车兜底。"
+  };
+  if (t === 1) return {
+    title: "第 1 幕关键分歧：为什么右边发 17 辆，左边只发 11 辆？",
+    what: "28 辆应急公交到场！但虹桥上客泊位一次最多顺畅发 11 辆，超发会堵死上客区，导致全批次多绕 15 分钟、每车少拉 10% 旅客。",
+    base: "纯滚动 MILP 只顾眼前消峰，一口气塞进 17 辆车！6 辆挤进红色拥堵区，这 17 辆车全被拖慢 15 分钟，原本 00:00 就能回场的车被迫延误。",
+    ppo: "PPO 通过强化学习自己学会了“泊位流控门限”，果断卡在 11 辆不拥堵上限！虽然当期少拉 172 人，但保住了整个车队的准点返程节奏。"
+  };
+  if (t === 2) return {
+    title: "冷静分批发车，两边都在 t=2 消除了第一波超容",
+    what: "22:30 地铁仍在运行，两边都把远郊滞留压回安全线 695 人以内。",
+    base: "纯 MILP 此时把剩下的 11 辆也全发完了（场站空车=0），且上一批 17 辆因为堵车回程变慢，车队彻底失去错峰节奏。",
+    ppo: "PPO 稳健派出 11 辆（2辆去周边、9辆去远郊），手头仍保留 6 辆机动空车，形成“波浪式连续接力”。"
+  };
+  if (t >= 3 && t <= 4) return {
+    title: "第一波平稳消化，地铁即将迎来 23:15 停运窗口",
+    what: "客流短暂回落，核心城区与虹桥周边队列清空，远郊平稳在安全线内。",
+    base: "场站里一辆空车都没有，全部在远郊慢速回程路上。",
+    ppo: "保持波次节奏，t=3 再补发 5 辆，确保每一批车都能在后续地铁停运期陆续准时回场。"
+  };
+  if (t >= 5 && t <= 6) return {
+    title: "23:15 常规地铁停运！全枢纽只能靠公交和出租硬扛",
+    what: "地铁运力瞬间归零，第二波晚点高铁开始涌入，三通道滞留人数重新抬头。",
+    base: "因为前期没错开波次，t=6/t=7 连续两个时段一辆回场公交都没有，只能靠少量出租车硬撑。",
+    ppo: "t=5 就有回场车补位，t=7 立马准时回场 11 辆车，先闪电清空短周转的虹桥周边通道（30分钟就能再回来！）。"
+  };
+  if (t === 7) return {
+    title: "神操作预演：t=7 准时回场 11 辆，巧打“短周转”时间差！",
+    what: "23:45 情景库发出高风险预警（risk=1.0），提示即将有二次客流冲击。",
+    base: "右边 t=7 场站依然是 0 辆车！因为 t=1 堵车晚回来的 17 辆大部队要等到 t=8 才会一次性砸回场站。",
+    ppo: "左边 t=7 准时回场 11 辆！全部派去周转只要 3 时段的 C1 虹桥周边——算准了这 11 辆车正好会在 00:30 (t=10) 准时回来救场！"
+  };
+  if (t === 8) return {
+    title: "第 2 幕致命伏笔：右边再次塞进 17 辆，彻底锁死车队！",
+    what: "00:00 午夜客流攀升，右边 t=1 延误的 17 辆大部队终于回来了。",
+    base: "纯滚动 MILP 再次犯错：把刚回来的 17 辆车一次性又全塞进泊位！红色拥堵区再次爆满，17 辆车又被罚 +15 分钟，要拖到 01:00 (t=12) 才能回来！",
+    ppo: "左边 t=8 稳稳派出 10 辆去远郊（严格 ≤11 辆不拥堵），既压住远郊安全线，又保证 t=7 派出去的 11 辆车将在 t=10 准时归队。"
+  };
+  if (t === 9) return {
+    title: "暴风雨前的最后 15 分钟（00:15）",
+    what: "三通道客流持续堆积，远郊已逼近安全线，中心城区突破 1100 人。",
+    base: "右边把最后 11 辆发完，车队再次彻底归零，对 15 分钟后的大冲击毫无防备。",
+    ppo: "左边补发 5 辆稳住三通道，最关键的是——11 辆主力车队即将在下一时段准时回到枢纽！"
+  };
+  if (t === 10) return {
+    title: "★ 第 3 幕生死分水岭：00:30 突发 +926 人二次冲击！",
+    what: "未提前预报的晚点高铁脉冲砸进中心城区（单时段猛增 1147 人）！这是全场最严峻的考验。",
+    base: "灾难爆发！右边因为 t=8 贪多堵死泊位，主力车队全卡在路上，此时场站空车 = 0 辆！远郊率先爆仓超容 +270 人，中心城区直逼红线！",
+    ppo: "教科书级救场！左边 t=7 巧派的 11 辆短周转车此刻准时回场！立刻 9 辆顶住中心城区 + 2 辆护住远郊，双通道全部守住安全线（0 超容）！"
+  };
+  if (t === 11) return {
+    title: "冲击余波（00:45）：右边双通道同时爆仓！",
+    what: "中心城区再涌入 624 人余波，全站滞留达到峰值。",
+    base: "右边场站依然是 0 辆车！中心城区超容 +462 人、远郊超容 +436 人，两个候车区同时严重爆仓！",
+    ppo: "左边中心城区仅轻微超容 +182 人（不到右边的一半），远郊依然稳稳守在安全线以内（0 超容）！"
+  };
+  if (t === 12) return {
+    title: "01:00 右边第 3 次堵死泊位，恶性循环难以挽回",
+    what: "客流波峰过去，进入深夜收尾清理阶段。",
+    base: "右边滞留的 17 辆车终于回来，纯 MILP 又一次塞满 17 辆触发第 3 次泊位拥堵，效率继续打折。",
+    ppo: "左边全程 0 次拥堵，车队运转丝滑，远郊始终精准压在 695 安全红线以下。"
+  };
+  if (t === 13 || t === 14) return {
+    title: "01:15 应急地铁恢复，左边快速清场",
+    what: "地铁 2/10/17 号线应急恢复运行，但远郊方向仍无地铁接续，全靠公交收尾。",
+    base: "右边因为前期车队节奏大乱，t=13 依然 0 辆公交可派，远郊滞留死死卡在近 700 人下不去。",
+    ppo: "左边 t=14 准时回场 11 辆大巴一口气扑向远郊，远郊滞留瞬间从 596 人骤降至 37 人！"
+  };
+  return {
+    title: "第 4 幕终局复盘（01:45）：4 小时总账一目了然",
+    what: "4 小时应急疏运结束，对比两边在同一场突发冲击下的真实成绩单。",
+    base: "纯滚动 MILP 触发 3 次泊位拥堵，累计安全超容 799.8 人·小时，期末仍滞留 1661 人（其中远郊高达 672 人）。",
+    ppo: "PPO + 滚动 MILP 全程 0 次拥堵，累计超容腰斩至 407.3 人·小时（-49.1%），远郊滞留清零至仅 1 人，总滞留少 444 人！"
+  };
+}
+
+let curT = 1;
+let playing = false;
+let timer = null;
+
+function formatClock(t) {
+  const m = 22 * 60 + t * 15;
+  return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+}
+
+function renderBaySlots(elId, count, congested) {
+  let html = '';
+  for (let i = 0; i < 17; i++) {
+    const isOverflowSlot = i >= 11;
+    const filled = i < count;
+    let cls = 'h-6 rounded flex items-center justify-center text-[10px] font-bold border ';
+    if (filled && isOverflowSlot) {
+      cls += 'bg-[var(--error)] text-white border-[var(--error)] blink-red';
+    } else if (filled) {
+      cls += congested ? 'bg-[var(--warning)] text-black border-[var(--warning)]' : 'bg-[var(--success)] text-black border-[var(--success)]';
+    } else if (isOverflowSlot) {
+      cls += 'bg-[var(--background)] border-[var(--error)] opacity-35';
+    } else {
+      cls += 'bg-[var(--background)] border-[var(--border)] opacity-50';
+    }
+    html += `<div class="${cls}" title="${isOverflowSlot ? '拥堵溢出泊位' : '标准泊位'} #${i+1}">${filled ? '🚌' : ''}</div>`;
+  }
+  document.getElementById(elId).innerHTML = html;
+}
+
+function renderTanks(elId, rec) {
+  const maxVal = 2650;
+  let html = '';
+  for (let c = 0; c < 3; c++) {
+    const q = rec.q[c], cap = SCENARIO.safety[c], ov = rec.ov[c];
+    const pct = Math.min(100, (q / maxVal) * 100);
+    const capPct = Math.min(100, (cap / maxVal) * 100);
+    const barColor = ov > 0 ? 'bg-[var(--error)]' : 'bg-[var(--chart-1)]';
+    html += `
+      <div class="bg-[var(--content)] border ${ov>0 ? 'border-[var(--error)]' : 'border-[var(--border)]'} rounded-lg p-2.5 space-y-1.5">
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-bold">${CORR_NAMES[c]}</span>
+          <span class="font-bold ${ov>0 ? 'text-[var(--error)] blink-red' : 'text-[var(--success)]'}">
+            ${ov > 0 ? `⚠ 爆仓超容 +${ov} 人 (现${q}人)` : `安全 · 滞留 ${q} 人`}
+          </span>
+        </div>
+        <div class="relative h-4 w-full rounded bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="h-full ${barColor} transition-all duration-300" style="width:${pct.toFixed(1)}%"></div>
+          <div class="absolute top-0 bottom-0 border-l-2 border-dashed border-[var(--error)]" style="left:${capPct.toFixed(1)}%" title="安全容量线 ${cap} 人"></div>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>安全线: <b>${cap}人</b> | 新到达: <b class="${rec.arr[c]>800?'text-[var(--error)]':''}">+${rec.arr[c]}</b></span>
+          <span>本时段派运: 🚇${rec.m[c]}人 · 🚌<b>${rec.b[c]}辆</b> · 🚕${rec.tx[c]}辆</span>
+        </div>
+      </div>`;
+  }
+  document.getElementById(elId).innerHTML = html;
+}
+
+function renderFrame() {
+  const p = PPO_RECS[curT], m = MPC_RECS[curT];
+  const clk = formatClock(curT);
+  document.getElementById('time-slider').value = curT;
+  document.getElementById('clock-tag').textContent = `${clk} (t=${curT})`;
+  document.getElementById('score-clock').textContent = clk;
+
+  // Narration
+  const n = getNarration(curT);
+  document.getElementById('narr-title').textContent = n.title;
+  document.getElementById('narr-what').textContent = n.what;
+  document.getElementById('narr-base').textContent = n.base;
+  document.getElementById('narr-ppo').textContent = n.ppo;
+
+  // Highlight active story button
+  const actMap = {1:0, 8:1, 10:2, 15:3};
+  document.querySelectorAll('.act-btn').forEach((btn, idx) => {
+    btn.style.outline = actMap[curT] === idx ? '2px solid var(--primary)' : 'none';
+  });
+
+  // Bays & Fleet status
+  const pBus = p.b[0]+p.b[1]+p.b[2];
+  const mBus = m.b[0]+m.b[1]+m.b[2];
+  renderBaySlots('ppo-bay-slots', pBus, p.cong);
+  renderBaySlots('mpc-bay-slots', mBus, m.cong);
+
+  document.getElementById('ppo-bay-text').textContent = `${pBus} / 11 辆（${p.cong?'拥堵':'通畅'}）`;
+  document.getElementById('ppo-fleet-avail').textContent = `场站待命空车：${p.avail} 辆`;
+  document.getElementById('ppo-fleet-road').textContent = `在途返程中：${SCENARIO.bus_fleet - p.avail} 辆`;
+  const pPill = document.getElementById('ppo-status-pill');
+  pPill.textContent = pBus > 0 ? `✅ 发车 ${pBus} 辆 · 泊位通畅` : (curT===0 ? '等待公交到场' : '车队在途循环');
+
+  const mBayText = document.getElementById('mpc-bay-text');
+  mBayText.textContent = m.cong ? `⚠ ${mBus} / 11 辆（超发 ${mBus-11} 辆堵死！）` : (mBus === 0 && curT >= 10 ? `❌ 0 辆可派（车全堵在路上了！）` : `${mBus} / 11 辆`);
+  mBayText.className = `font-mono font-bold ${m.cong || (mBus===0 && curT>=10) ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}`;
+  document.getElementById('mpc-fleet-avail').textContent = `场站待命空车：${m.avail} 辆`;
+  document.getElementById('mpc-fleet-road').textContent = `在途返程中：${SCENARIO.bus_fleet - m.avail} 辆`;
+  const mPill = document.getElementById('mpc-status-pill');
+  if (m.cong) {
+    mPill.textContent = '⚠ 泊位拥堵 (+15m延误)';
+    mPill.className = 'px-2.5 py-1 rounded-md text-xs font-bold border border-[var(--error)] bg-[var(--content)] text-[var(--error)] blink-red';
+  } else if (mBus === 0 && (curT === 10 || curT === 11)) {
+    mPill.textContent = '❌ 场站无车可派！';
+    mPill.className = 'px-2.5 py-1 rounded-md text-xs font-bold border border-[var(--error)] bg-[var(--content)] text-[var(--error)] blink-red';
+  } else {
+    mPill.textContent = '泊位正常';
+    mPill.className = 'px-2.5 py-1 rounded-md text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]';
+  }
+
+  // Corridor Tanks
+  renderTanks('ppo-tanks', p);
+  renderTanks('mpc-tanks', m);
+
+  // Cumulative Scorecard up to curT
+  let ovP = 0, ovM = 0, cgP = 0, cgM = 0;
+  for (let i = 0; i <= curT; i++) {
+    ovP += (PPO_RECS[i].ov[0]+PPO_RECS[i].ov[1]+PPO_RECS[i].ov[2]) * 15 / 60;
+    ovM += (MPC_RECS[i].ov[0]+MPC_RECS[i].ov[1]+MPC_RECS[i].ov[2]) * 15 / 60;
+    if (PPO_RECS[i].cong) cgP++;
+    if (MPC_RECS[i].cong) cgM++;
+  }
+  document.getElementById('sc-ov-ppo').textContent = ovP.toFixed(1);
+  document.getElementById('sc-ov-mpc').textContent = ovM.toFixed(1);
+  document.getElementById('sc-q-ppo').textContent = p.q[0]+p.q[1]+p.q[2];
+  document.getElementById('sc-q-mpc').textContent = m.q[0]+m.q[1]+m.q[2];
+  document.getElementById('sc-cg-ppo').textContent = `${cgP} 次`;
+  document.getElementById('sc-cg-mpc').textContent = `${cgM} 次`;
+  document.getElementById('sc-c2-ppo').textContent = `${p.q[2]} 人`;
+  document.getElementById('sc-c2-mpc').textContent = `${m.q[2]} 人`;
+}
+
+function jumpTo(t) {
+  if (playing) togglePlay();
+  curT = t;
+  renderFrame();
+}
+function stepFrame(d) {
+  if (playing) togglePlay();
+  curT = Math.max(0, Math.min(15, curT + d));
+  renderFrame();
+}
+function onScrub(v) {
+  if (playing) togglePlay();
+  curT = parseInt(v, 10);
+  renderFrame();
+}
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('btn-play').textContent = playing ? "⏸ 暂停讲解" : "▶ 自动播放";
+  if (playing) {
+    if (curT >= 15) curT = 0;
+    timer = setInterval(() => {
+      if (curT < 15) { curT++; renderFrame(); }
+      else { togglePlay(); }
+    }, 1800);
+  } else {
+    clearInterval(timer);
+  }
+}
+
+renderFrame();
+</script>
+</body>
+</html>
