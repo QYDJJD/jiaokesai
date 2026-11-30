@@ -1,0 +1,14 @@
+<configuration>
+    <input>
+        <net-file value="hq_bay.net.xml"/>
+        <route-files value="rou_normal_8.rou.xml"/>
+        <additional-files value="hq_bay.add.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+    </time>
+    <gui_only>
+        <gui-settings-file value="gui_settings.xml"/>
+    </gui_only>
+</configuration>
