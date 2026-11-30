@@ -95,7 +95,7 @@ PAGE_HTML = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"/>
-<title>虹桥枢纽突发事件 · 真模型四步全链路现场推理系统</title>
+<title>虹桥枢纽突发事件 · 四步全链路在线求解原型系统</title>
 <style>
   body { margin:0; font-family:"Microsoft YaHei",sans-serif; background:#0b1220; color:#e6edf7; }
   .wrap { max-width:1240px; margin:0 auto; padding:18px 18px 46px; }
@@ -123,7 +123,7 @@ PAGE_HTML = """<!DOCTYPE html>
 <div class="wrap">
   <div class="hero">
     <div>
-      <div style="font-size:19px;font-weight:800;">上海虹桥枢纽突发事件 · 真模型四步全链路实时推理系统</div>
+      <div style="font-size:19px;font-weight:800;">上海虹桥枢纽突发事件 · 四步全链路在线求解原型系统</div>
       <div style="font-size:12px;color:#93a4c3;margin-top:3px;">模块一(BGE+BM25+CBR三路检索) → 模块二(要素提取/四档紧迫/参数桥接转化) → 模块三/四(真PPO+HiGHS滚动MILP) → 16时段派车指令</div>
     </div>
     <span class="badge">LIVE BACKEND CONNECTED</span>
@@ -132,7 +132,7 @@ PAGE_HTML = """<!DOCTYPE html>
   <!-- Step 1: Manual Input + Retrieval -->
   <div class="card">
     <h3 style="color:#38bdf8;">
-      <span>模块一：手动输入突发事件 → 真实 BGE + BM25 + CBR 三路混合检索（28条案例）</span>
+      <span>模块一：手动输入突发事件 → 本地 BGE + BM25 + CBR 三路混合检索（28条案例）</span>
       <span style="font-size:11.5px;color:#94a3b8;font-weight:400;">输入任意突发描述后自动联动模块二参数转化</span>
     </h3>
     <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
@@ -155,7 +155,7 @@ PAGE_HTML = """<!DOCTYPE html>
   <!-- Step 3: Live Solver Comparison -->
   <div class="card">
     <h3 style="color:#a78bfa;">
-      <span>模块三/四：接入转化后参数 → 真实 PPO 神经网络 + HiGHS 滚动 MILP 现场求解对比</span>
+      <span>模块三/四：接入转化后参数 → PPO 策略网络 + HiGHS 滚动 MILP 现场求解对比</span>
     </h3>
     <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center;">
       <span style="font-size:12px;color:#94a3b8;">情景模板（已随模块二自动匹配）：</span>
@@ -215,7 +215,7 @@ async function doRetrieve() {
 }
 
 async function doSolve() {
-  document.getElementById('solve-out').textContent = '正在现场运行真实 PPO 神经网络 + HiGHS 滚动 MILP...';
+  document.getElementById('solve-out').textContent = '正在现场运行PPO 策略网络 + HiGHS 滚动 MILP...';
   document.getElementById('plan-out').textContent = '正在生成 16 时段三通道具体派车指令表...';
   const r = await fetch('/api/solve', {
     method:'POST', headers:{'Content-Type':'application/json'},
@@ -227,7 +227,7 @@ async function doSolve() {
   });
   const d = await r.json();
   const rows = d.results.map(x=>`<tr class="${x.highlight?'hl':''}"><td>${x.name}</td><td>${x.wait}</td><td>${x.remaining}</td><td>${x.overflow}</td><td>${x.congested}</td><td>${x.cost}</td></tr>`).join('');
-  document.getElementById('solve-out').innerHTML = `<div style="margin-bottom:6px;">情景 <b>${d.scenario_id}</b>（已接入模块二转化参数：泊位上限 B_nom=<b>${d.bay_nom}辆/15分</b> · 单车载客=<b>${d.bus_cap}人</b> · 突发冲击 t=${d.shock_period}, +${d.shock_surge}人）· 真模型总耗时 <b>${d.elapsed_ms} ms</b></div>
+  document.getElementById('solve-out').innerHTML = `<div style="margin-bottom:6px;">情景 <b>${d.scenario_id}</b>（已接入模块二转化参数：泊位上限 B_nom=<b>${d.bay_nom}辆/15分</b> · 单车载客=<b>${d.bus_cap}人</b> · 突发冲击 t=${d.shock_period}, +${d.shock_surge}人）· 在线求解总耗时 <b>${d.elapsed_ms} ms</b></div>
     <table><thead><tr><th>方法</th><th>等待(分)</th><th>滞留(人)</th><th>超容(人时)</th><th>拥堵(次)</th><th>成本(元)</th></tr></thead><tbody>${rows}</tbody></table>`;
   const prows = d.schedule.map(s=>`<tr style="${s.is_shock?'background:rgba(248,113,113,0.12);':''}">
     <td><b>${s.time}</b>${s.is_shock?' ⚡':''}</td>
