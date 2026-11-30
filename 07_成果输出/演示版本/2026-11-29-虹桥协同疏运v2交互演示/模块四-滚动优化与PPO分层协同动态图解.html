@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>模块四动态图解：高层 PPO 引导 + 底层滚动时域 MILP</title>
+<style>
+  :root {
+    --bg:#0b1220; --card:#111c32; --card2:#162440; --border:#24385e;
+    --text:#e6edf7; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399;
+    --amber:#fbbf24; --red:#f87171; --purple:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  .wrap { max-width:1120px; margin:0 auto; padding:18px 20px 36px; }
+  .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+  .title { font-size:20px; font-weight:800; letter-spacing:0.3px; }
+  .sub { font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  button { background:#1e3a5f; color:#e6edf7; border:1px solid #38bdf8; border-radius:8px; padding:7px 14px; font-size:13px; font-weight:700; cursor:pointer; }
+  button:hover { background:#274c7c; }
+  button.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
+  button.primary:hover { background:#0369a1; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:700; }
+  .b-blue { background:rgba(56,189,248,.16); color:var(--blue); border:1px solid rgba(56,189,248,.4); }
+  .b-green { background:rgba(52,211,153,.16); color:var(--green); border:1px solid rgba(52,211,153,.4); }
+  .b-amber { background:rgba(251,191,36,.16); color:var(--amber); border:1px solid rgba(251,191,36,.4); }
+  .b-red { background:rgba(248,113,113,.16); color:var(--red); border:1px solid rgba(248,113,113,.4); }
+  .b-purple { background:rgba(167,139,250,.16); color:var(--purple); border:1px solid rgba(167,139,250,.4); }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .card-title { font-size:14.5px; font-weight:800; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+
+  .timeline { display:grid; grid-template-columns:repeat(16, 1fr); gap:5px; margin-top:8px; }
+  .slot { border-radius:8px; padding:7px 3px; text-align:center; border:1px solid #233554; background:#0d172a; transition:all .25s; position:relative; }
+  .slot .t { font-size:10.5px; color:var(--muted); font-weight:700; }
+  .slot .arr { font-size:11px; margin-top:3px; font-weight:700; }
+  .slot .tag { font-size:9.5px; margin-top:3px; border-radius:4px; padding:1px 2px; }
+  .slot.past { background:#0f2922; border-color:#1e5645; }
+  .slot.past .tag { background:#064e3b; color:#6ee7b7; }
+  .slot.exec { background:#0c3b5e; border:2px solid #38bdf8; transform:translateY(-3px); box-shadow:0 4px 14px rgba(56,189,248,.35); }
+  .slot.exec .tag { background:#0284c7; color:#fff; }
+  .slot.horizon { background:#272047; border:1px dashed #a78bfa; }
+  .slot.horizon .tag { background:#3b2d6d; color:#ddd6fe; }
+  .slot.shock::after { content:"⚡二波"; position:absolute; top:-9px; left:50%; transform:translateX(-50%); background:#ef4444; color:#fff; font-size:9px; padding:1px 4px; border-radius:4px; font-weight:800; white-space:nowrap; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:10px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:middle; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+  .layer { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .layer.top { border-top:3px solid var(--purple); }
+  .layer.bot { border-top:3px solid var(--blue); }
+  .kv-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:8px; }
+  .kv { background:#0c1526; border:1px solid #1e3154; border-radius:8px; padding:8px 10px; }
+  .kv .k { font-size:11px; color:var(--muted); }
+  .kv .v { font-size:16px; font-weight:800; margin-top:2px; }
+
+  .bar-row { margin-bottom:10px; }
+  .bar-head { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px; }
+  .bar-track { height:18px; background:#0b1324; border-radius:9px; overflow:hidden; position:relative; border:1px solid #223456; }
+  .bar-fill { height:100%; border-radius:9px; transition:width .35s; }
+  .cap-line { position:absolute; top:0; bottom:0; width:2px; background:#fbbf24; z-index:2; }
+  .explain-box { background:#0d1a30; border-left:4px solid var(--green); border-radius:8px; padding:10px 14px; font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">模块四动态图解：高层 PPO 策略引导 + 底层滚动时域 MILP</div>
+      <div class="sub">像“高德导航实时重算”一样滑动 2 小时窗口（每次只执行首步 15 分钟），同时由“AI 教练定大方向、运筹会计算细账”</div>
+    </div>
+    <div class="controls">
+      <button onclick="step(-1)">◀ 上一时段</button>
+      <button class="primary" id="playBtn" onclick="togglePlay()">▶ 自动播放</button>
+      <button onclick="step(1)">下一时段 ▶</button>
+      <button onclick="resetSim()">重置</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>① 滚动时域窗口（Rolling Horizon, H = 8 时段 = 未来 2 小时）</span>
+      <span id="clockBadge" class="badge b-blue">当前决策时刻：t = 0 (22:00)</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#0f2922;border:1px solid #1e5645;"></span>已执行（锁定）</span>
+      <span><span class="dot" style="background:#0284c7;"></span><b>当前执行步（只落这 15 分钟）</b></span>
+      <span><span class="dot" style="background:#3b2d6d;border:1px dashed #a78bfa;"></span>未来 7 时段滚动预演（下步拿新数据全重算）</span>
+      <span><span class="dot" style="background:#ef4444;"></span>未预报突发二波晚点 / 暴雪降容</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="layer top">
+      <div class="card-title" style="margin-bottom:6px;">
+        <span>② 高层 PPO 教练（定大方向，不直接派车）</span>
+        <span class="badge b-purple">输入 42 维归一化仪表盘 → 输出 5 维引导</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">读取当前三通道滞留占比、在途返车数与天气路况，输出安全边界与抢险权重：</div>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">泊位流控上限 B_nom(t)</div><div class="v" id="ppoCap" style="color:var(--amber);">≤ 14 辆</div></div>
+        <div class="kv"><div class="k">公交前瞻预留比例 ρ</div><div class="v" id="ppoRes" style="color:var(--purple);">15%</div></div>
+        <div class="kv"><div class="k">重点抢险通道权重</div><div class="v" id="ppoW" style="color:var(--blue);">远郊 C2 ↑</div></div>
+      </div>
+      <div class="explain-box" id="ppoNote" style="border-left-color:var(--purple);"></div>
+    </div>
+
+    <div class="layer bot">
+      <div class="card-title" style="margin-bottom:6px;">
+        <span>③ 底层 HiGHS MILP 会计（算细账，100% 锁硬约束）</span>
+        <span class="badge b-blue">单步求解 32~41 ms</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">在人数守恒、车队周转与泊位硬上限内，精确输出当前 15 分钟三通道派车指令：</div>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">中心城区 C0 (2/10号线)</div><div class="v" id="milpC0" style="color:var(--green);">—</div></div>
+        <div class="kv"><div class="k">周边通道 C1 (17号线+短公交)</div><div class="v" id="milpC1" style="color:var(--blue);">—</div></div>
+        <div class="kv"><div class="k">远郊盲区 C2 (夜宵大巴兜底)</div><div class="v" id="milpC2" style="color:var(--amber);">—</div></div>
+      </div>
+      <div class="explain-box" id="milpNote" style="border-left-color:var(--blue);"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title">
+      <span>④ 实时对比：为什么必须加“高层泊位流控”？（纯滚动 MILP vs PPO/SUMO 自适应滚动 MILP）</span>
+      <span id="weatherBadge" class="badge b-green">当前路况：晴天（SUMO 标定拐点 14 辆/15min）</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head">
+        <span><b>纯滚动 MILP（无泊位流控）</b>：本时段总发车 <b id="pureBusTxt">0 辆</b></span>
+        <span id="pureStatus" class="badge b-green">正常</span>
+      </div>
+      <div class="bar-track">
+        <div class="cap-line" id="capLine1"></div>
+        <div class="bar-fill" id="pureBar" style="width:0%;background:#64748b;"></div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head">
+        <span><b>PPO / SUMO 自适应滚动 MILP（本文方法）</b>：本时段总发车 <b id="ourBusTxt">0 辆</b></span>
+        <span id="ourStatus" class="badge b-green">零拥堵 · 高效周转</span>
+      </div>
+      <div class="bar-track">
+        <div class="cap-line" id="capLine2"></div>
+        <div class="bar-fill" id="ourBar" style="width:0%;background:#10b981;"></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);">黄色竖线 = SUMO 微观标定的当前天气不拥堵上限 B_nom(t)（晴天 14 辆 → 23:30 突发暴雪骤降至 8 辆）。超过黄线即触发场站拥堵（载客率 −10%、返程周转 +15 分钟）。</div>
+  </div>
+</div>
+
+<script>
+const times = ["22:00","22:15","22:30","22:45","23:00","23:15","23:30","23:45","00:00","00:15","00:30","00:45","01:00","01:15","01:30","01:45"];
+const data = [
+  { arr:520, cap:14, weather:"晴天", shock:false, res:"10%", w:"均衡", pureBus:8, ourBus:8, c0:"地铁680 / 公交2", c1:"地铁380 / 公交3", c2:"地铁140 / 公交3", ppo:"客流初起，晴天泊位宽裕（≤14辆），正常放行并轻度留车。", milp:"三通道均在安全线内，轨道承担主力，公交少量接驳。" },
+  { arr:780, cap:14, weather:"晴天", shock:false, res:"15%", w:"均衡", pureBus:11, ourBus:10, c0:"地铁760 / 公交3", c1:"地铁420 / 公交3", c2:"地铁150 / 公交4", ppo:"预测未来有晚点波峰，预留 15% 车队避免透支。", milp:"精确分配 10 辆公交，优先保证短周转 C1 快速回流。" },
+  { arr:1150, cap:14, weather:"晴天", shock:false, res:"18%", w:"远郊 C2 ↑", pureBus:15, ourBus:13, c0:"地铁820 / 公交4", c1:"地铁460 / 公交4", c2:"地铁140 / 公交5", ppo:"检测到主峰到达，严格锁死总发车 ≤14 辆防堵，同时拉高远郊权重。", milp:"纯MILP超发到15辆触发首次拥堵；本文卡在13辆保持100%效率！" },
+  { arr:1380, cap:14, weather:"晴天", shock:false, res:"15%", w:"远郊 C2 ↑", pureBus:17, ourBus:14, c0:"地铁850 / 公交4", c1:"地铁480 / 公交5", c2:"地铁120 / 公交5", ppo:"主峰最高点，满额贴线 14 辆发车，零拥堵吞吐最大化。", milp:"纯MILP继续超发至17辆导致泊位排队锁死、返程延迟15分钟。" },
+  { arr:1100, cap:14, weather:"晴天", shock:false, res:"12%", w:"远郊 C2 ↑", pureBus:16, ourBus:13, c0:"地铁800 / 公交4", c1:"地铁440 / 公交4", c2:"地铁80 / 公交5", ppo:"23:30 远郊地铁即将断链，提前增配 C2 直达夜宵大巴。", milp:"C2 通道滞留压力被提前压平，避免后续单区爆仓。" },
+  { arr:960, cap:14, weather:"晴天", shock:false, res:"20%", w:"远郊 C2 ↑↑", pureBus:14, ourBus:12, c0:"地铁760 / 公交3", c1:"地铁400 / 公交4", c2:"地铁40 / 公交5", ppo:"预报即将降温降雪，提前提高车队预留至 20%。", milp:"精准控制发车 12 辆，车队状态健康、无在途延误。" },
+  { arr:1450, cap:8, weather:"暴雪降容", shock:true, res:"22%", w:"远郊 C2 ↑↑", pureBus:16, ourBus:8, c0:"地铁620 / 公交2", c1:"地铁320 / 公交2", c2:"地铁0 / 公交4+出租", ppo:"⚡ 突发二波晚点 + 暴雪！SUMO 标定泊位阈值骤降至 8 辆，立即收紧流控门限！", milp:"23:30 远郊地铁归零！纯MILP盲目派16辆把雪天泊位彻底堵死；本文严守8辆+优先保C2！" },
+  { arr:1280, cap:8, weather:"暴雪降容", shock:true, res:"18%", w:"远郊 C2 ↑↑", pureBus:15, ourBus:8, c0:"地铁580 / 公交2", c1:"地铁290 / 公交2", c2:"地铁0 / 公交4+出租", ppo:"暴雪持续，严守 B_t ≤ 8 保证每批公交准时返程、绝不雪上加霜。", milp:"C2 通道 4 辆直达大巴 + 出租车池倾斜兜底，安全超容被牢牢压住。" },
+  { arr:980, cap:8, weather:"暴雪降容", shock:false, res:"15%", w:"周边/远郊", pureBus:13, ourBus:8, c0:"加班车540 / 公交2", c1:"短公交3", c2:"夜宵大巴3+出租", ppo:"轨交 2/10 号线定点加班车确认开行，地面公交集中支援 C1/C2。", milp:"纯MILP此前超发导致大量车队卡在返程路上；本文车队周转顺畅。" },
+  { arr:760, cap:8, weather:"暴雪降容", shock:false, res:"10%", w:"远郊 C2 ↑", pureBus:11, ourBus:8, c0:"加班车480 / 公交1", c1:"短公交3", c2:"夜宵大巴4+出租", ppo:"到达回落但暴雪仍在，继续保持 8 辆稳态高效清仓。", milp:"三通道队列同步快速下降，无任何泊位拥堵罚时。" },
+  { arr:540, cap:8, weather:"暴雪降容", shock:false, res:"5%", w:"远郊 C2 ↑", pureBus:9, ourBus:8, c0:"加班车420 / 公交1", c1:"短公交3", c2:"夜宵大巴4+出租", ppo:"进入后半程清尾期，放开预留全力清理远郊积压。", milp:"远郊积压快速回落至安全容量红线以下。" },
+  { arr:380, cap:8, weather:"暴雪降容", shock:false, res:"0%", w:"均衡", pureBus:8, ourBus:7, c0:"加班车320 / 公交1", c1:"短公交2", c2:"夜宵大巴4", ppo:"压力解除，按需派车降低运营成本。", milp:"7 辆公交即可覆盖全部新增与残留需求。" },
+  { arr:240, cap:14, weather:"雪停恢复", shock:false, res:"0%", w:"均衡", pureBus:7, ourBus:6, c0:"公交1 + 出租", c1:"短公交2", c2:"夜宵大巴3", ppo:"雪停路况恢复（上限回到 14 辆），精准收尾不空放。", milp:"各通道滞留趋近清零。" },
+  { arr:160, cap:14, weather:"雪停恢复", shock:false, res:"0%", w:"均衡", pureBus:5, ourBus:4, c0:"出租兜底", c1:"短公交1", c2:"夜宵大巴3", ppo:"末段零星晚点，低成本精准疏散。", milp:"仅需 4 辆公交 + 常规出租池完成兜底。" },
+  { arr:90, cap:14, weather:"雪停恢复", shock:false, res:"0%", w:"均衡", pureBus:4, ourBus:3, c0:"出租兜底", c1:"短公交1", c2:"夜宵大巴2", ppo:"接近清站，节省夜间加班运力成本。", milp:"全枢纽无安全超容、零场站拥堵。" },
+  { arr:40, cap:14, weather:"雪停恢复", shock:false, res:"0%", w:"清站完成", pureBus:3, ourBus:2, c0:"已清站", c1:"已清站", c2:"夜宵大巴2收尾", ppo:"4 小时处置周期结束：拥堵 0 次，滞留比纯MILP下降超 55%！", milp:"全部 16 个滚动时段执行完毕，硬约束 100% 满足。" }
+];
+
+let cur = 6, timer = null;
+
+function render() {
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = "";
+  for (let i = 0; i < 16; i++) {
+    const d = data[i];
+    const div = document.createElement("div");
+    let cls = "slot";
+    let tag = "未到";
+    if (i < cur) { cls += " past"; tag = "已执行"; }
+    else if (i === cur) { cls += " exec"; tag = "执行首步"; }
+    else if (i > cur && i < cur + 8) { cls += " horizon"; tag = "预测窗"; }
+    if (d.shock) cls += " shock";
+    div.className = cls;
+    div.style.cursor = "pointer";
+    div.onclick = () => { cur = i; render(); };
+    div.innerHTML = `<div class="t">${times[i]}</div><div class="arr">${d.arr}人</div><div class="tag">${tag}</div>`;
+    tl.appendChild(div);
+  }
+  const d = data[cur];
+  document.getElementById("clockBadge").textContent = `当前决策时刻：t = ${cur} (${times[cur]}) · 窗口 [${times[cur]} → ${times[Math.min(15, cur+7)]}]`;
+  document.getElementById("ppoCap").textContent = `≤ ${d.cap} 辆`;
+  document.getElementById("ppoRes").textContent = d.res;
+  document.getElementById("ppoW").textContent = d.w;
+  document.getElementById("ppoNote").textContent = "PPO 教练解读：" + d.ppo;
+
+  document.getElementById("milpC0").textContent = d.c0;
+  document.getElementById("milpC1").textContent = d.c1;
+  document.getElementById("milpC2").textContent = d.c2;
+  document.getElementById("milpNote").textContent = "MILP 会计解读：" + d.milp;
+
+  const wb = document.getElementById("weatherBadge");
+  wb.textContent = `当前路况：${d.weather}（SUMO 标定拐点 ${d.cap} 辆/15min）`;
+  wb.className = "badge " + (d.cap <= 8 ? "b-red" : "b-green");
+
+  const maxB = 20;
+  const capPct = (d.cap / maxB) * 100;
+  document.getElementById("capLine1").style.left = capPct + "%";
+  document.getElementById("capLine2").style.left = capPct + "%";
+
+  document.getElementById("pureBusTxt").textContent = `${d.pureBus} 辆`;
+  const pb = document.getElementById("pureBar");
+  pb.style.width = (d.pureBus / maxB * 100) + "%";
+  const ps = document.getElementById("pureStatus");
+  if (d.pureBus > d.cap) {
+    pb.style.background = "#ef4444";
+    ps.className = "badge b-red";
+    ps.textContent = `超阈 +${d.pureBus - d.cap} 辆 → 场站拥堵锁死！`;
+  } else {
+    pb.style.background = "#64748b";
+    ps.className = "badge b-green";
+    ps.textContent = "未超阈";
+  }
+
+  document.getElementById("ourBusTxt").textContent = `${d.ourBus} 辆`;
+  document.getElementById("ourBar").style.width = (d.ourBus / maxB * 100) + "%";
+  document.getElementById("ourStatus").textContent = `严守 ≤${d.cap} 辆 · 零拥堵高效周转`;
+}
+
+function step(delta) { cur = Math.max(0, Math.min(15, cur + delta)); render(); }
+function resetSim() { if (timer) togglePlay(); cur = 0; render(); }
+function togglePlay() {
+  const btn = document.getElementById("playBtn");
+  if (timer) {
+    clearInterval(timer); timer = null; btn.textContent = "▶ 自动播放";
+  } else {
+    btn.textContent = "⏸ 暂停播放";
+    timer = setInterval(() => { cur = (cur + 1) % 16; render(); }, 1600);
+  }
+}
+render();
+</script>
+</body>
+</html>

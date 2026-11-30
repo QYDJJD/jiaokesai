@@ -80,6 +80,10 @@ PAGE_HTML = """<!DOCTYPE html>
       <div id="solve-out" style="font-size:12.5px;color:#cbd5e1;">点击“真模型现场求解”实时运行 PPO 神经网络 + HiGHS MILP 对比...</div>
     </div>
   </div>
+  <div class="card" style="margin-top:14px;">
+    <h3 style="margin-top:0;font-size:15px;color:#34d399;">3. 具体多方式协同调度执行方案（PPO 引导滚动 MILP · 逐 15 分钟派车指令）</h3>
+    <div id="plan-out" style="font-size:12px;color:#cbd5e1;overflow-x:auto;">点击上方“真模型现场求解”后，此处将实时输出 22:00—01:45 共 16 个时段三通道的精确地铁、公交、出租车调度指令表...</div>
+  </div>
 </div>
 <script>
 async function doRetrieve() {
@@ -94,14 +98,26 @@ async function doRetrieve() {
 }
 async function doSolve() {
   document.getElementById('solve-out').textContent = '正在现场运行真实 PPO 神经网络 + HiGHS 滚动 MILP...';
+  document.getElementById('plan-out').textContent = '正在生成 16 时段三通道具体派车指令表...';
   const r = await fetch('/api/solve', {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({profile: document.getElementById('prof').value, seed: parseInt(document.getElementById('seed').value,10)||2026})
   });
   const d = await r.json();
   const rows = d.results.map(x=>`<tr class="${x.highlight?'hl':''}"><td>${x.name}</td><td>${x.wait}</td><td>${x.remaining}</td><td>${x.overflow}</td><td>${x.congested}</td><td>${x.cost}</td></tr>`).join('');
-  document.getElementById('solve-out').innerHTML = `<div style="margin-bottom:6px;">情景 <b>${d.scenario_id}</b>（冲击 t=${d.shock_period}, +${d.shock_surge}人）· 真模型推理总耗时 <b>${d.elapsed_ms} ms</b></div>
+  document.getElementById('solve-out').innerHTML = `<div style="margin-bottom:6px;">情景 <b>${d.scenario_id}</b>（冲击 t=${d.shock_period}, +${d.shock_surge}人 · 泊位上限 B_nom=${d.bay_nom}辆/15分）· 总耗时 <b>${d.elapsed_ms} ms</b></div>
     <table><thead><tr><th>方法</th><th>等待(分)</th><th>滞留(人)</th><th>超容(人时)</th><th>拥堵(次)</th><th>成本(元)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const prows = d.schedule.map(s=>`<tr style="${s.is_shock?'background:rgba(248,113,113,0.12);':''}">
+    <td><b>${s.time}</b>${s.is_shock?' ⚡':''}</td>
+    <td>${s.arr_total}人</td>
+    <td>${s.metro}</td>
+    <td><b>${s.bus_split}</b> <span style="color:#94a3b8;">(共${s.bus_total}/${d.bay_nom}辆)</span></td>
+    <td>${s.taxi_split} <span style="color:#94a3b8;">(共${s.taxi_total}辆)</span></td>
+    <td>${s.queue_after}</td>
+    <td>${s.congested?'<span style="color:#f87171;">拥堵</span>':'<span style="color:#34d399;">正常</span>'}</td>
+  </tr>`).join('');
+  document.getElementById('plan-out').innerHTML = `<div style="margin-bottom:6px;color:#93a4c3;">格式说明：三通道依次为 <b>[中心城区 C0 / 虹桥周边 C1 / 远郊盲区 C2]</b>；⚡ 标注突发二波冲击时段。</div>
+    <table><thead><tr><th>时段</th><th>新增客流</th><th>轨交疏运(人) [C0/C1/C2]</th><th>公交派车(辆) [C0/C1/C2]</th><th>出租分配(辆) [C0/C1/C2]</th><th>处置后滞留(人) [C0/C1/C2]</th><th>泊位状态</th></tr></thead><tbody>${prows}</tbody></table>`;
 }
 </script>
 </body>
@@ -155,16 +171,34 @@ class Handler(http.server.BaseHTTPRequestHandler):
             r_g = sim.run(GreedyPolicyV2())
             r_m = sim.run(ShockAwareRollingMilpPolicyV2(lookahead=8, forecast_noise=0.22, seed=42))
             r_p = sim.run(PpoGuidedRollingMilpPolicyV2(PPO_MODEL, lookahead=8, forecast_noise=0.22, seed=42, use_exact_milp=True))
+            schedule = []
+            for rec in r_p.records:
+                total_min = 22 * 60 + rec.minute_start
+                hh, mm = (total_min // 60) % 24, total_min % 60
+                schedule.append({
+                    "time": f"{hh:02d}:{mm:02d}",
+                    "is_shock": rec.period == info["shock_period"],
+                    "arr_total": round(sum(rec.arrivals)),
+                    "metro": " / ".join(str(round(x)) for x in rec.metro_people),
+                    "bus_split": " / ".join(str(int(x)) for x in rec.buses_dispatched),
+                    "bus_total": int(sum(rec.buses_dispatched)),
+                    "taxi_split": " / ".join(str(int(x)) for x in rec.taxi_vehicles),
+                    "taxi_total": int(sum(rec.taxi_vehicles)),
+                    "queue_after": " / ".join(str(round(x)) for x in rec.queue_after_service),
+                    "congested": bool(rec.bay_congested),
+                })
             out = {
                 "scenario_id": s.scenario_id,
                 "shock_period": info["shock_period"],
                 "shock_surge": round(info["shock_surge"]),
+                "bay_nom": s.bus_bay_nominal,
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
                 "results": [
                     {"name": r_g.policy, "wait": round(r_g.mean_wait_minutes, 2), "remaining": round(r_g.remaining_people, 1), "overflow": round(r_g.total_post_overflow_person_minutes / 60, 1), "congested": r_g.congested_periods, "cost": round(r_g.resource_cost), "highlight": False},
                     {"name": r_m.policy, "wait": round(r_m.mean_wait_minutes, 2), "remaining": round(r_m.remaining_people, 1), "overflow": round(r_m.total_post_overflow_person_minutes / 60, 1), "congested": r_m.congested_periods, "cost": round(r_m.resource_cost), "highlight": False},
                     {"name": r_p.policy, "wait": round(r_p.mean_wait_minutes, 2), "remaining": round(r_p.remaining_people, 1), "overflow": round(r_p.total_post_overflow_person_minutes / 60, 1), "congested": r_p.congested_periods, "cost": round(r_p.resource_cost), "highlight": True},
                 ],
+                "schedule": schedule,
             }
             self._send(200, json.dumps(out, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
         else:
